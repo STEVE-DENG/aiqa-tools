@@ -1,0 +1,411 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://steve-deng.github.io/aiqa-tools/qa/","name":"AI 费用与选型问答","description":"查显存、租卡、Token 计费、订阅超额与云服务费用。用具体数字解释账单，打开对应工具按自己的情况重算。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"AI Q&A","url":"https://steve-deng.github.io/aiqa-tools/"}}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 费用与选型问答 | AI Q&amp;A</title><meta property="og:site_name" content="AI Q&amp;A"><meta property="og:title" content="AI 费用与选型问答 | AI Q&amp;A"><meta property="og:description" content="查显存、租卡、Token 计费、订阅超额与云服务费用。用具体数字解释账单，打开对应工具按自己的情况重算。"><meta name="description" content="查显存、租卡、Token 计费、订阅超额与云服务费用。用具体数字解释账单，打开对应工具按自己的情况重算。"><link rel="alternate" type="application/rss+xml" title="AI Q&amp;A 工具与问答" href="../feed.xml"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:url" content="https://steve-deng.github.io/aiqa-tools/qa/"><link rel="canonical" href="https://steve-deng.github.io/aiqa-tools/qa/"><link rel="icon" href="../icon.svg"><script>try{if(localStorage.getItem('aiqa-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script><style>*{box-sizing:border-box}
+:root{--bg:#f6f7fc;--surface:white;--ink:#191b34;--fg:#434761;--muted:#686e87;--sub:#858aa1;--line:#e4e6f0;--light:#f6f7fb;--accent:#6144df;--soft:#f0edff;--focus:#8468ff;--red:#bc3243;--teal:#19b9a0;--gold:#ffae51;--purple:#7154ee;--shadow:0 4px 14px #29256906,0 1px 3px #29256904;--tint:#f6f4ff;--font:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#121322;--surface:#1d1f32;--ink:#f5f4ff;--fg:#d5d6e8;--muted:#b2b5ce;--sub:#a1a6c4;--line:#373950;--light:#26283d;--accent:#b3a0ff;--soft:#373157;--tint:#282640;--red:#ff919d;--focus:#c2b6ff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,91%);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,3.45vw,46px);font-weight:750;letter-spacing:-.042em;line-height:1.26}h2{font-size:20px;line-height:1.45;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;font-weight:680}h2 svg,.symbol{color:var(--accent)}p,small{color:var(--muted)}small{font-size:13px}svg{flex-shrink:0}
+a{text-decoration:none;color:var(--accent)}button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0}button:disabled{cursor:default;opacity:.52}a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}button,a{transition:border-color .15s}button:hover:not(:disabled),a:hover{color:var(--accent)}[hidden]{display:none!important}
+.skip{position:fixed;left:10px;top:-100px;padding:12px;background:var(--surface);z-index:8}.skip:focus{top:10px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+nav,.brand,.tools,.links,.lead,.heading,.scenarios,.input,.label,.part,.bill,.limit,.reverse,.footnote,.notice,.filters,.destination,.brandrow,.search,.related,.tray,.cta,footer .wrap,footer .wrap>div{display:flex;align-items:center}
+nav,.heading,.lead,.bill,.limit,.notice,.filters,.destination,.related,footer .wrap{justify-content:space-between}
+nav{height:72px}.brand{font-weight:700;font-size:19px;color:var(--ink);white-space:nowrap;gap:7px}.brand b{font-size:26px;letter-spacing:-.035em;word-spacing:.07em;font-weight:760}.brand svg{margin-right:1px}
+.links{height:100%;gap:40px}.links a{display:grid;place-items:center;position:relative;height:100%;color:var(--fg);font-weight:540}.links a:hover,.links [aria-current]{color:var(--accent)}.links [aria-current]{font-weight:650}.links [aria-current]:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:3px;border-radius:8px;background:var(--accent)}
+.ledger-link{font-weight:530;display:inline-flex;align-items:center;justify-content:center;color:var(--fg);gap:6px;min-height:38px}.tools{gap:17px;color:var(--fg);font-size:14px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:11px}.iconbtn:hover{background:var(--soft)}
+#theme svg:last-child,[data-theme=dark] #theme svg:first-child{display:none}[data-theme=dark] #theme svg:last-child{display:block}
+.lead{height:202px;position:relative}.lead>div{position:relative;z-index:1}.lead p{font-size:16px;margin-top:12px;color:var(--muted)}.circuit{width:49%;position:absolute;right:-1%;pointer-events:none;max-height:217px;overflow:visible}
+.grid{display:grid;grid-template-columns:minmax(0,1.39fr) minmax(0,1fr);gap:24px}
+.panel,.qa-list a{background:var(--surface);border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.config,.result{padding:26px 30px 24px;display:flex;flex-direction:column}
+.quiet,#guide{color:var(--muted);font-size:14px;min-height:30px}.quiet:hover,#guide:hover{color:var(--accent)}
+.scenarios{gap:10px;margin:21px 0 22px}
+.scenarios button{background:var(--light);color:var(--fg);height:44px;flex:1;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:560}
+.scenarios button:hover,.pick:hover{border-color:var(--focus)}.scenarios [aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--focus);font-weight:650}
+.fields,.qa-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px}
+.field,.reverse>div,.amount{min-width:0}.field{position:relative}
+.label,label,.reverse>div>span{font-size:14px;font-weight:530;color:var(--fg)}
+.hint{color:var(--sub);width:24px;height:23px}
+.tooltip{position:fixed;margin:0;inset:auto;width:min(255px,85vw);padding:13px 16px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 30px #15123920;font-size:14px;line-height:1.7}
+.input,.search{border:1px solid #dcdfea;border-radius:10px;background:var(--surface);padding:0 14px;gap:6px;height:47px;margin-top:7px;transition:box-shadow .15s,border-color .15s}
+[data-theme=dark] .input,[data-theme=dark] .search{border-color:#444761}
+.input:focus-within,.search:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--soft)}
+.input:has(:invalid){border-color:var(--red)}input{padding:0;outline:none!important;width:100%;min-width:0;border:none;background:transparent;color:var(--ink);font-size:18px;font-weight:550;appearance:textfield;height:100%}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+.input span{flex:none;font-size:13px;white-space:nowrap;color:var(--muted)}
+.footnote{font-size:13px;gap:8px;margin-top:auto;padding-top:21px;color:var(--muted)}.warn{color:var(--red)!important}
+.result{background:linear-gradient(163deg,var(--tint) 0%,var(--surface) 55%);border-color:color-mix(in srgb,var(--accent) 17%,var(--surface))}
+
+.cta,.back{background:#6247e8;color:white;font-weight:600;justify-content:center;border-radius:11px;gap:9px;min-height:48px;padding:10px 17px;margin-top:auto;font-size:16px}
+.cta:hover:not(:disabled),.back:hover{background:#5134d6;color:white}.disc{display:block;margin-top:10px;line-height:1.55;font-size:12px}.disc{text-align:center}
+.peek{display:none}
+
+.answers{margin:40px 0 25px}.heading a,.destination a,.source a,.back{display:inline-flex;align-items:center;gap:5px;font-weight:550}
+
+.qa-list{margin-top:17px;gap:15px 22px}.qa-list a{display:flex;gap:16px;align-items:center;padding:22px;border-radius:16px;color:var(--ink)}
+.qa-list strong{font-size:16px;font-weight:620}.qa-list p{font-size:13px;margin-top:5px}.qa-list a>svg{margin-left:auto;color:var(--muted)}.qa-list a:hover{border-color:var(--focus);color:var(--accent)}
+
+.symbol{width:42px;height:42px;background:var(--soft);border-radius:12px;flex:none;display:grid;place-items:center}
+details{border-top:1px solid var(--line);color:var(--fg);padding:18px 0}summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:570}summary::-webkit-details-marker{display:none}summary svg{transform:rotate(90deg)}[open] summary svg{transform:rotate(-90deg)}
+details p,dialog p{margin-top:10px;line-height:1.85}
+footer{margin-top:34px;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:26px 0}footer .wrap>div{gap:22px}footer a,footer button{color:var(--muted)}footer b{color:var(--fg);font-size:15px}
+dialog{position:fixed;width:min(530px,92%);max-height:86dvh;overflow:auto;background:var(--surface);color:var(--ink);border:none;padding:32px;border-radius:20px;box-shadow:0 20px 80px #120e3d27}
+dialog::backdrop{background:#10122a66;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:18px;top:18px}.close:hover{background:var(--soft)}dialog h3{font-size:16px;margin-top:20px}dialog details{margin-top:22px;padding-bottom:0}textarea{width:100%;padding:12px;margin-top:12px;border-radius:8px}
+.toast,.tray{position:fixed;z-index:4;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-shadow:0 6px 28px #12142f26;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.toast{background:var(--ink);color:var(--surface);padding:12px 20px;width:max-content;max-width:90%}
+
+.filters{gap:15px;border-bottom:1px solid var(--line);padding-bottom:20px}.filters>div{display:flex;flex-wrap:wrap;gap:6px}.filters button{background:transparent;padding:9px 17px;font-weight:550;color:var(--fg);border-radius:10px}.filters [aria-pressed=true]{background:#6247e8;color:white!important}
+.search{margin:0;width:255px;color:var(--muted);height:44px}.search input{font-size:15px;font-weight:400}.notice{margin:19px 0 14px;color:var(--muted);font-size:13px}
+
+
+
+@media(max-width:1040px){.ledger-link span{display:none}.ledger-link{width:32px}}
+@media(max-width:1060px){
+ .wrap{width:93%}.grid{grid-template-columns:1.2fr 1fr;gap:18px}.config,.result,.limit{padding:22px}.fields{gap:15px}.input{padding:0 10px}
+ .lead{height:180px}.lead p{font-size:15px}.ring{width:96px}.partner{padding:19px 18px}.reverse{gap:24px}.reading{grid-template-columns:minmax(0,1fr) 293px;gap:18px}.reading article{padding:30px}
+}
+@media(max-width:940px){.partners{grid-template-columns:1fr 1fr}.filters button{padding:8px 12px}.scenarios{gap:6px}.scenarios button{font-size:13px;gap:4px}.links{gap:24px}.ring{width:84px}.input span{font-size:12px}.config,.result,.limit{padding:19px}.input{gap:3px}.fields{gap:14px}.reverse output{font-size:20px}.tools{gap:12px}.brand b{font-size:23px}.brand{font-size:17px}.qa-list a{padding:17px}.lead p{max-width:420px}}
+@media(max-width:820px){
+ .wrap{width:min(680px,92%)}.grid,.qa-list,.reading{grid-template-columns:1fr}.config,.result,.limit{padding:23px 25px}.lead{height:160px}.lead p{font-size:14px;max-width:340px;line-height:1.7;margin-top:7px}.circuit{width:48%;right:-2%}
+ .scenarios button{font-size:14px;gap:6px}.fields{gap:16px}.ring{width:98px}.limit,.filters,footer .wrap{flex-direction:column;align-items:stretch;gap:14px}.reverse{grid-template-columns:1fr 20px 1fr}.tools{font-size:13px}.links{gap:19px;font-size:14px}.brand svg{width:29px}.brand{gap:4px}
+ .search{width:100%}.search input{font-size:16px}.reading{margin:20px 0}.related{padding:14px 0}.filters>div{justify-content:space-between}.filters button{flex:auto}
+ .peek{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px;padding:10px 12px;font-size:13px;background:var(--tint);border-radius:10px;color:var(--ink);gap:4px}.peek b{font-size:20px;color:var(--accent);margin-left:6px;overflow-wrap:anywhere}.peek>span:last-child{display:flex;align-items:center;color:var(--accent);white-space:nowrap}
+}
+@media(max-width:680px){
+ nav{height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:56px 42px}.brand{grid-column:1;grid-row:1}.tools{grid-column:2;grid-row:1}.links{min-width:0;grid-column:1/-1;grid-row:2;gap:0;justify-content:space-around}.links a{padding:0 9px}.links [aria-current]:after{left:9px;right:9px}.tools{gap:16px}.iconbtn{width:32px;height:32px;border-radius:9px}
+ .lead{height:148px}.lead h1{font-size:29px}.lead p{max-width:58vw;font-size:13px}.circuit{width:46%;right:-3%}.partners{grid-template-columns:1fr;gap:13px}.partner{min-height:0}.tray{font-size:13px;padding:10px 12px;gap:10px}.tray .cta{padding:8px 10px}.filters>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}.filters button{padding:9px 4px;font-size:13px;white-space:nowrap}
+ .reading article{padding:22px}.reading p{font-size:15px}h2{font-size:18px}.config,.result,.limit,aside .panel{padding:19px 17px}.panel{border-radius:17px}.grid{gap:15px}
+ .field input{font-size:16px}.scenarios{margin:15px 0 17px}.scenarios button{font-size:13px;gap:4px;height:42px}
+ .label,label,.reverse>div>span{font-size:13px}.input{height:44px;padding:0 9px;margin-top:5px}.input span{font-size:11px}
+ .fields{gap:14px 12px}.footnote{font-size:12px;gap:6px;padding-top:17px}.bill{padding:12px 0 16px}.ring{width:88px}.part{min-height:34px}
+ .limit{margin-top:15px}.limit p{font-size:13px}.reverse{gap:10px}.reverse output{font-size:18px;min-height:44px;margin-top:5px}.heading a{font-size:13px}.answers{margin-top:28px}.qa-list{gap:12px}.qa-list a{padding:15px 14px;gap:10px}.qa-list .symbol{display:none}.qa-list strong{font-size:15px}.qa-list p{font-size:12px}
+ footer{margin-top:12px}footer .wrap>div{gap:15px;flex-wrap:wrap;font-size:12px}dialog{padding:24px 19px}dialog h2{padding-right:32px}.notice{font-size:12px}
+}
+@media(max-width:490px){.lead{height:136px}.lead h1{font-size:clamp(23px,6.6vw,30px)}.lead p{max-width:54vw;text-wrap:pretty}.circuit{width:54%;right:-6.7%;clip-path:inset(0 10% 0 14%)}.lead{overflow:clip;margin-inline:-4vw;padding-inline:4vw}.input span{white-space:nowrap;flex:none}.fields input{letter-spacing:-.35px}.field:last-child .input span{font-size:10.5px}.limit p{margin-top:3px}.hint{width:21px}.disc{font-size:12px}}
+@media(max-width:370px){.config,.result,.limit{padding:16px 12px}.scenarios button{font-size:12px}.scenarios svg{display:none}.filters button{padding-inline:1px;font-size:12px}.input{padding:0 6px}.label,.footnote{font-size:12px}.field:last-child .input span{font-size:10px}.fields{gap:12px 9px}.field input{font-size:16px}.heading h2{gap:6px}.lead h1{font-size:22px}.ring{width:74px}.reverse output{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+@media(max-width:355px){.field:last-child .input{padding:0 4px;gap:2px}.peek b{font-size:17px}}
+@media(max-width:490px){.lead p{text-wrap:balance}}
+@media(min-width:491px) and (max-width:820px){.lead p{max-width:48vw;text-wrap:balance}}
+noscript{display:block;padding:16px;color:var(--fg);background:var(--surface)}
+.shortcuts{display:flex;align-items:center;margin-top:12px;gap:16px;font-size:14px;font-weight:540}
+.shortcuts a{display:inline-flex;align-items:center;min-height:34px}
+.shortcuts a+a:before{content:'';margin-right:16px;height:13px;width:1px;background:var(--line)}
+.shortcuts a:hover,.storage-note a:hover,.feedback a:hover{text-decoration:underline}
+.feedback,.feedback>div{display:flex;align-items:center;gap:12px}
+.feedback{margin-top:20px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--fg)}
+.feedback>div{gap:8px}
+.feedback [role=status]:empty{display:none}
+.feedback button{min-height:38px;padding:6px 15px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.feedback button:hover{background:var(--soft);border-color:var(--focus)}
+.reading .feedback{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);justify-content:flex-start}
+.feedback+.answers{margin-top:29px}
+@media(max-width:820px){
+ .shortcuts{gap:9px;margin-top:7px;font-size:13px}.shortcuts a+a:before{margin-right:9px}
+}
+@media(max-width:680px){
+ [data-page=home] .lead{min-height:162px;height:auto;padding-block:19px 12px}
+ [data-page=home] .circuit{top:9px;max-height:111px}
+ [data-page=home] .lead h1{font-size:clamp(21px,6.2vw,31px)}
+ .shortcuts{margin-top:10px;font-size:13px}.shortcuts a{min-height:39px}
+ .feedback{gap:8px;font-size:13px}.feedback button{padding:6px 13px}
+ .reading .summary{font-size:16px}
+}
+@media(max-width:370px){
+ [data-page=home] .circuit{right:-9.5%}.shortcuts{font-size:12px;gap:6px}.shortcuts a+a:before{margin-right:6px}
+ .feedback{flex-direction:column}
+}
+
+.shelf{margin:36px auto 26px}.shelf .heading{margin-bottom:16px}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool-card{padding:19px 17px;display:flex;align-items:center;gap:13px;color:var(--ink);border-radius:15px}
+.tool-card>svg{margin-left:auto;color:var(--muted)}.tool-card strong{font-size:16px;font-weight:650}.tool-card p{font-size:13px;margin:5px 0 0;line-height:1.6}
+.tool-card:hover{color:var(--accent);border-color:var(--focus)}
+.tool-card[data-topic=api] .symbol{background:#dff8f4;color:#087865}.tool-card[data-topic=shop] .symbol{background:#ffe9f4;color:#a73475}.tool-card[data-topic=net] .symbol{background:#ffefdc;color:#925314}
+
+#noneFound{padding:48px 0;text-align:center}#clearTools{color:var(--accent)}
+@media(max-width:1060px){.tool-grid{grid-template-columns:1fr 1fr}.links{gap:24px}}
+@media(max-width:820px){.links{gap:14px}.tool-card{padding:15px;gap:9px}.tool-card .symbol{width:35px;height:35px}.standalone .fields{gap:15px}.tool-head{padding:20px 0}.tool-head p{font-size:14px}.explainer{padding:20px}.tools{gap:10px}}
+@media(max-width:680px){.tool-grid{grid-template-columns:1fr;gap:12px}.links{gap:0}.links a{padding:0 5px}.shelf{margin-top:26px}.tool-head h1{line-height:1.4}.standalone .fields{margin-top:17px;gap:15px 11px}.standalone .input span{font-size:11px}.explainer{font-size:14px;padding:18px}.results>div:first-child dd{font-size:30px}}
+@media(max-width:370px){.links a{font-size:13px;padding-inline:2px}.standalone label{font-size:12px}.standalone .input span{font-size:10px}.standalone input{letter-spacing:-.4px}}
+
+
+
+.gpu-choices{margin-top:auto}.gpu-choices>div{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:12px;font-size:14px}
+.gpu-choices>div a,.other-options{padding-block:5px}
+.other-options{display:block;text-align:center;margin-bottom:6px}
+.price-jump{margin:0 0 18px}
+aside .gpu-choices .cta{margin-top:18px}
+
+
+
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+@media(min-width:681px) and (max-width:780px){.links{gap:11px}.tools{gap:6px}.brand b{font-size:21px}#guide svg{display:none}}
+@media(max-width:430px){.tools{gap:8px}.ledger-link{min-width:34px}#guide{min-height:38px}}
+@media(max-width:351px){#guide svg{display:none}.brand b{font-size:21px}.brand svg{width:26px}.tools{gap:4px}}
+dialog{max-height:min(88dvh,850px);overflow:auto}
+.dialog-actions .line-button{color:var(--accent);border:1px solid var(--line);border-radius:10px}
+
+
+
+
+
+.filters{align-items:center}
+.filters>div{min-width:0;align-items:center}
+.filters button{min-height:40px}
+.filters button:not([aria-pressed=true]):hover{background:var(--surface)}
+.notice{gap:9px;flex-wrap:wrap}
+#acrossTopics{color:var(--accent);font-weight:550;min-height:34px}
+@media(max-width:820px){
+ .filters{align-items:stretch;gap:10px;padding-bottom:13px}
+ .filters .search{order:-1}
+ .filters>div{flex-wrap:wrap;min-width:0;gap:3px}
+ .filters button{flex:1 1 auto;padding:8px 6px;min-width:0;font-size:14px}
+}
+@media(max-width:495px){
+ .filters button{font-size:13px;padding-inline:4px}
+ .filters .search{min-height:46px}
+}
+@media(max-width:370px){.filters button{font-size:12px;padding-inline:2px}}
+
+@media(max-width:680px){
+ nav .tools{gap:7px}
+ nav .tools .iconbtn{min-width:35px;min-height:35px}
+ nav .ledger-link{min-width:35px}
+ nav #guide{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:0s!important;transition-duration:0s!important}}
+
+
+.filters button{white-space:nowrap}
+@media(max-width:820px){
+ .filters>div[role=group]{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+ .filters>div[data-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters>div[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters>div[data-columns="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .filters>div[data-columns="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .filters>div[data-columns="6"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 7px}
+
+ .filters>div>button{display:block;width:100%;text-align:center;min-width:0;margin:0;padding:8px 0;height:40px}
+}
+@media(max-width:369px){
+ .filters>div[data-columns="5"]{grid-template-columns:0.7fr 1.1fr 1.15fr 1.1fr 1fr}
+}
+
+
+
+.qa-list .question-row{align-items:flex-start;line-height:1.55}
+.question-row>div{min-width:0}
+.question-row>svg{margin-top:5px;flex:none}
+.question-row .symbol{color:var(--accent)}
+.question-row p{color:var(--muted);line-height:1.75;overflow-wrap:anywhere}
+[data-page=home] .question-row p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.question-library a{padding:21px 18px}
+@media(max-width:540px){
+ .qa-list .question-row{padding:16px 13px;gap:10px}
+ .qa-list .symbol{width:32px;height:32px;border-radius:10px}
+ .qa-list .symbol svg{width:18px}
+ .question-row strong{font-size:15px}
+ .question-row>svg{display:none}
+}
+
+
+
+@media(min-width:821px) and (max-width:965px){
+ .filters>div[data-columns="6"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px}
+ .filters .search{flex:none}
+}
+@media(min-width:966px) and (max-width:1100px){.filters>div[data-columns="6"] button{padding-inline:12px}}
+.commercial{font-size:12px;color:var(--muted);display:block;margin-top:10px;line-height:1.65}
+.market>.commercial,[data-page=services] .notice+.commercial{margin:0 0 10px}
+.gpu-choices>.commercial{text-align:center}
+.reading aside .commercial{margin-bottom:0}</style></head>
+ <body data-page="questions"><a href="#main" class="skip">跳至主要内容</a><header><nav class="wrap" aria-label="主导航"><a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#9c87ff" d="M14 10h18a7 7 0 0 1 7 7v11a6 6 0 0 1-5 6v5l-8-5H14a7 7 0 0 1-7-7V17a7 7 0 0 1 7-7Z"/><path fill="#6247e8" d="M9 2h15a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-9L5 34v-7a8 8 0 0 1-4-7V10a8 8 0 0 1 8-8Z"/><path d="M12.5 11c0-5 8-5.2 8-.3 0 3.3-4.1 3-4.1 6" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16.4" cy="21.2" r="1.7" fill="white"/></svg><b>AI Q&amp;A</b></a>
+ <div class="links"><a href="../" >成本试算</a><a href="../services/" >服务对比</a><a href="../qa/" aria-current="page">选型问答</a><a href="../tools/" >工具箱</a></div>
+ <div class="tools"><a href="../tools/#saved" class="ledger-link" aria-label="我的方案" title="我的方案"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span>我的方案</span></a><button id="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>使用指南</button><button class="iconbtn" id="theme" aria-label="切换深色模式"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11 11.1Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></nav></header>
+ <main class="wrap" id="main"><noscript>请启用 JavaScript 使用实时试算、筛选与对比。静态页面显示示例数据。</noscript><div class="lead"><div><h1>费用与选型问答</h1><p>先读一个算例，再用自己的数据重算。</p></div><svg class="circuit" viewBox="0 0 540 206" aria-hidden="true" fill="none">
+ <defs>
+  <path id="pins" d="M-84 90v13M90 -84h13M-77 90v13M90 -77h13M-70 90v13M90 -70h13M-63 90v13M90 -63h13M-56 90v13M90 -56h13M-49 90v13M90 -49h13M-42 90v13M90 -42h13M-35 90v13M90 -35h13M-28 90v13M90 -28h13M-21 90v13M90 -21h13M-14 90v13M90 -14h13M-7 90v13M90 -7h13M0 90v13M90 0h13M7 90v13M90 7h13M14 90v13M90 14h13M21 90v13M90 21h13M28 90v13M90 28h13M35 90v13M90 35h13M42 90v13M90 42h13M49 90v13M90 49h13M56 90v13M90 56h13M63 90v13M90 63h13M70 90v13M90 70h13M77 90v13M90 77h13M84 90v13M90 84h13" stroke-width="3.8" stroke-linecap="round"/>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="13" height="13"><circle cx="3" cy="3" r="1" fill="#aba2f4" opacity=".52"/></pattern>
+  <radialGradient id="mist"><stop stop-color="#9381ff" stop-opacity=".45"/><stop offset="1" stop-color="#9c8bfa" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edge"><ellipse cx="270" cy="100" rx="273" ry="102" fill="url(#fade)"/></mask>
+  <linearGradient id="metal" x2=".9" y2=".1"><stop stop-color="#b4aeef"/><stop offset=".22" stop-color="#fafaff"/><stop offset=".43" stop-color="#c8c1fc"/><stop offset=".55" stop-color="#ada4f8"/><stop offset=".76" stop-color="#f0ecff"/><stop offset="1" stop-color="#9782ed"/></linearGradient>
+  <linearGradient id="edgeV" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6854de"/><stop offset=".46" stop-color="#8770fd"/><stop offset=".5" stop-color="#c2b4ff"/><stop offset=".53" stop-color="#5331c7"/><stop offset="1" stop-color="#32169a"/></linearGradient>
+  <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8aaff"/><stop offset=".38" stop-color="#9074ff"/><stop offset="1" stop-color="#5030de"/></linearGradient>
+  <linearGradient id="boardV" x2=".9" y2=".9"><stop stop-color="#dad4ff"/><stop offset=".52" stop-color="#aaa0ff"/><stop offset="1" stop-color="#826af4"/></linearGradient>
+  <linearGradient id="glint" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".54" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <g mask="url(#edge)"><rect width="540" height="206" fill="url(#dots)"/><g stroke="#baaffb" stroke-width="1.2"><path d="M187 94h-49l-31 18H39"/><circle cx="39" cy="112" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M211 112h-58l-31 18H71"/><circle cx="71" cy="130" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M215 124h-47l-39 23H86l-28 17H8"/><circle cx="8" cy="164" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M186 82h-73L74 59H19"/><circle cx="19" cy="59" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M201 71h-60L92 42"/><circle cx="92" cy="42" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M222 59h-44l-56-33H79"/><circle cx="79" cy="26" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M313 60h45l39-23h77"/><circle cx="474" cy="37" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M338 71h46l34-20h38l41-24h20"/><circle cx="517" cy="27" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M360 84h61l30-18h47"/><circle cx="498" cy="66" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M355 97h79l41 24h46"/><circle cx="521" cy="121" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M343 110h72l40 24h31"/><circle cx="486" cy="134" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M330 123h56l52 31h73"/><circle cx="511" cy="154" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M270 152l-54 32h-63"/><circle cx="153" cy="184" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M294 140l55 32h46"/><circle cx="395" cy="172" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M246 140l-44 26h-64"/><circle cx="138" cy="166" r="2.7" fill="#eeeaff"/></g></g>
+ <ellipse cx="270" cy="131" rx="192" ry="74" fill="url(#mist)"/>
+ <g transform="translate(270 108) scale(.63)"><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#7c71df" style="translate:0 11px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#6851ca" style="translate:0 9px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#af99ff" style="translate:0 7px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#d8ceff" style="translate:0 5px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#fdfbff" style="translate:0 3px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#a89af5" style="translate:0 1px"><use href="#pins"/></g></g>
+ <g transform="translate(99.9 40.3) scale(.63)">
+ <g transform="translate(270 113)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-96" y="-96" width="192" height="192" rx="14" fill="url(#edgeV)" stroke="#5337c7" stroke-width="1"/></g><defs><g id="layer96"><g transform="translate(270 113)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-96" y="-96" width="192" height="192" rx="14" fill="url(#edgeV)" stroke="none" stroke-width="1"/></g></g></defs><use href="#layer96" y="-1"/><use href="#layer96" y="-2"/><use href="#layer96" y="-3"/><use href="#layer96" y="-4"/><use href="#layer96" y="-5"/><use href="#layer96" y="-6"/><use href="#layer96" y="-7"/><use href="#layer96" y="-8"/><use href="#layer96" y="-9"/>
+ <g transform="translate(270 103)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-96" y="-96" width="192" height="192" rx="14" fill="url(#metal)" stroke="#f9f8ff" stroke-width="2"/></g>
+ <g transform="translate(270 101)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-91" y="-91" width="182" height="182" rx="11" fill="url(#boardV)" stroke="#d6ccff" stroke-width="2"/></g>
+ <g transform="translate(270 99)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-84" y="-84" width="168" height="168" rx="10" fill="none" stroke="#ede8ff" stroke-width="1"/></g>
+ <g transform="translate(270 98)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-77" y="-77" width="154" height="154" rx="11" fill="url(#edgeV)" stroke="#5940cf" stroke-width="1"/></g><defs><g id="layer77"><g transform="translate(270 98)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-77" y="-77" width="154" height="154" rx="11" fill="url(#edgeV)" stroke="none" stroke-width="1"/></g></g></defs><use href="#layer77" y="-1"/><use href="#layer77" y="-2"/><use href="#layer77" y="-3"/><use href="#layer77" y="-4"/><use href="#layer77" y="-5"/><use href="#layer77" y="-6"/><use href="#layer77" y="-7"/><use href="#layer77" y="-8"/><use href="#layer77" y="-9"/>
+ <g transform="translate(270 88)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-77" y="-77" width="154" height="154" rx="11" fill="url(#metal)" stroke="#f1eeff" stroke-width="2"/></g>
+ <g transform="translate(270 85)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-73" y="-73" width="146" height="146" rx="10" fill="url(#edgeV)" stroke="#7050e9" stroke-width="1"/></g><defs><g id="layer73"><g transform="translate(270 85)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-73" y="-73" width="146" height="146" rx="10" fill="url(#edgeV)" stroke="none" stroke-width="1"/></g></g></defs><use href="#layer73" y="-1"/><use href="#layer73" y="-2"/><use href="#layer73" y="-3"/><use href="#layer73" y="-4"/><use href="#layer73" y="-5"/><use href="#layer73" y="-6"/><use href="#layer73" y="-7"/><use href="#layer73" y="-8"/><use href="#layer73" y="-9"/><use href="#layer73" y="-10"/><use href="#layer73" y="-11"/><use href="#layer73" y="-12"/><use href="#layer73" y="-13"/><use href="#layer73" y="-14"/><use href="#layer73" y="-15"/><use href="#layer73" y="-16"/><use href="#layer73" y="-17"/><use href="#layer73" y="-18"/><use href="#layer73" y="-19"/><use href="#layer73" y="-20"/><use href="#layer73" y="-21"/>
+ <g transform="translate(270 63)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-73" y="-73" width="146" height="146" rx="10" fill="url(#lid)" stroke="#e1dbff" stroke-width="2"/></g>
+ <g transform="translate(270 62)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-69" y="-69" width="138" height="138" rx="8" fill="url(#glint)" stroke="#cec4ff" stroke-width="0.9"/></g>
+ <g transform="translate(270 62)"><g transform="matrix(.99 .43 -.99 .43 0 0)"><circle cx="-56" cy="-56" r="3.4" fill="#f3f0ff"/>
+ <text x="0" y="16" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="800" fill="#fff" font-size="46" letter-spacing="-1.7">GPU</text></g></g>
+ </g>
+ <g transform="translate(111 90) scale(8)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(411 91) scale(7)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(369 45) scale(4)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(175 144) scale(4)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(212 29) scale(4)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(451 140) scale(5)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g>
+ </svg></div>
+ <div class="filters"><div role="group" aria-label="问答分类" data-columns="6"><button data-topic-filter="all" aria-pressed="true">全部</button><button data-topic-filter="gpu" aria-pressed="false">显存与算力</button><button data-topic-filter="api" aria-pressed="false">模型 API</button><button data-topic-filter="creative" aria-pressed="false">图像影音</button><button data-topic-filter="shop" aria-pressed="false">工具订阅</button><button data-topic-filter="net" aria-pressed="false">云与网络</button></div>
+ <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" id="toolSearch" maxlength="100" aria-keyshortcuts="/" placeholder="试试缓存、关机、续费" aria-label="搜索问答"></label></div>
+ <div class="notice"><span id="found" role="status">共 14 篇问答</span><button id="acrossTopics" hidden></button><a href="../feed.xml">RSS 订阅</a></div>
+ <div class="qa-list question-library"><a class="question-row" data-topic="gpu" data-terms="上下文与并发 上下文拉长，显存会怎么变？ 显存与算力 模型显存估算" href="../qa/context-length/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><strong>16 GB 显卡装得下 8B，为什么开长对话还会爆显存？</strong><p>权重只占显存的一部分。以 8.2B 参数、8 位权重为例，单路从 8K 换到 32K，KV 缓存就多用 3.375 GiB。并发两路时还会继续增加。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="实测性能 高时价的卡，何时更便宜？ 显存与算力 两台 GPU 比价" href="../qa/gpu-price-speed/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7m7 7V4m7 16V8M3 20h18"/></svg></span><div><strong>两张 GPU 时价差一倍，怎么比出真正便宜的那张？</strong><p>同一批任务，B 的时价是 A 两倍，只有实际收费时长低于 A 的一半才更省。先检查显存和输出质量，再比较总价。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="api" data-terms="缓存账单 命中缓存了，为什么还要付费？ 模型 API Token 明细复算" href="../qa/api-cache/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15v-4m1-5h-5a2.5 2.5 0 0 0 0 5h5Z"/></svg></span><div><strong>API 账单里的缓存命中、写入和推理 Token 怎么算？</strong><p>先看计数是总量还是已拆开的分项。把缓存读取、两类写入和普通输入拆成互不重叠的几份。思考 Token 若已包含在输出总量，也只算一次。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="api" data-terms="推理部署 租一张卡能替代多少 API 用量？ 模型 API API 与租卡成本" href="../qa/api-or-gpu/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16m0-10a7 7 0 0 0 7 7h5m-4-4 4 4-4 4M3 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg></span><div><strong>每天几千次模型请求，自己租 GPU 比调用 API 省钱吗？</strong><p>用端到端吞吐量先算卡能否忙得过来，再比较同一个月的固定费和用量费。每次省一点，仍可能抵不过整月待机。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="api" data-terms="多轮对话 多轮对话为何越聊越贵？ 模型 API 多轮对话成本" href="../qa/token-growth/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span><div><strong>每次只发 200 个 Token，多轮对话为什么比单轮贵？</strong><p>如果每次请求都重发全部历史，上一轮的回复会变成本轮输入。看本次实际送入模型的总量，比只数新消息更接近账单。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="shop" data-terms="订阅与超额 用得太多，包月反而更贵？ 工具订阅 订阅回本次数" href="../qa/subscription-cap/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15v-4m1-5h-5a2.5 2.5 0 0 0 0 5h5Z"/></svg></span><div><strong>69 元包 500 次，为什么用到 1,400 次反而不适合订阅？</strong><p>套餐内折扣和超额价会形成两个分界点。本例按次 0.30 元，超额每次 0.40 元。每月 230 到 1,310 次订阅不贵于按次，两端同价。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="net" data-terms="对象存储与 CDN 命中率 90%，回源费怎么还这么高？ 云与网络 对象存储与 CDN 费用" href="../qa/cdn-hit/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16m0-10a7 7 0 0 0 7 7h5m-4-4 4 4-4 4M3 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg></span><div><strong>CDN 请求命中率 90%，为什么回源流量还占九成？</strong><p>请求命中率按请求个数算，流量命中率按字节算。90 次小图都命中，10 次大文件都回源，两个命中率可能分别是 90% 和 10%。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="net" data-terms="带宽与流量 5 Mbps 一个月能用多少 GB？ 云与网络 带宽和流量比价" href="../qa/bandwidth-volume/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg></span><div><strong>云服务器 5 Mbps 带宽够用吗？按流量付费何时更便宜？</strong><p>按十进制算，5 Mbps 全天连续跑 30 天，理论上限 1,620 GB。若每天只有 12 小时可传，上限减到 810 GB，还要检查业务高峰。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="net" data-terms="服务器续费 首年 99 元，三年到底付多少？ 云与网络 云服务器续费对比" href="../qa/hosting-renewal/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0Zm0 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span><div><strong>云服务器首年 99 元，续费时迁移还是留下？</strong><p>示例中的 A 首年只付 99 元，续费每年 480 元。B 每年 220 元，另有一次性搬迁费 50 元。到第 13 个月，便宜的一方就变了。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="creative" data-terms="视频重试 出一条可用视频，要为几次生成付费？ 图像影音 AI 视频生成预算" href="../qa/video-retries/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12v14H3ZM15 10l6-4v12l-6-4"/></svg></span><div><strong>生成 5 秒 AI 视频，为什么预算不能只算 5 秒？</strong><p>按小时租 GPU 时，费用取决于加载和每次生成花掉的机时。若生成 4 版才采用一版，每版实测 8 分钟，只加载一次要付 35 分钟。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="关机与存储 关机后还会扣钱吗？ 显存与算力 关机留盘费用" href="../qa/shutdown/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0Zm0 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span><div><strong>GPU 已经关机，为什么还在扣钱？</strong><p>按小时租卡，关机后可能只停止收算力费。磁盘仍在保留，超出免费额度的部分会继续收费。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="镜像选择 付费镜像值不值得？ 显存与算力 两台 GPU 比价" href="../qa/image-fee/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></span><div><strong>同一张卡，换个镜像为什么更贵？</strong><p>部分镜像会额外按小时收费。同一台机器，镜像每小时加价 0.20 元，跑 3 小时就多花 0.60 元。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="计费方式 租几个小时适合买包天？ 显存与算力 按小时还是包天" href="../qa/hour-or-day/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3.5 2"/></svg></span><div><strong>GPU 租几小时，包天才划算？</strong><p>用包天总价除以每小时单价。每小时 2.50 元、包天 36 元时，一天内超过 14 小时 24 分钟才更省。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="第一次试跑 10 元预算能跑多少条？ 显存与算力 GPU 预算反推批次" href="../qa/first-run/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg></span><div><strong>10 元预算够跑多少次推理？</strong><p>按每小时 2.76 元、准备 20 分钟、每 4 分钟跑 10 条估算，10 元可以跑约 490 条。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+ <p id="noneFound" hidden>没有匹配的问答。<button id="clearTools">重置筛选</button></p>
+ <div class="heading shelf"><a href="../tools/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>全部计算工具</a><a href="../#gpu-detail">试算 GPU 租金<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></main>
+ <footer><div class="wrap"><div><b>AI Q&amp;A</b><span>费用试算、服务对比与选型问答</span></div>
+ <div><a href="../services/">服务对比</a><a href="../#gpu-detail">算力计算器</a><button id="privacy">隐私与合作说明</button></div></div></footer>
+ <dialog id="how" aria-labelledby="howTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="howTitle">使用指南</h2>
+ <h3>先比价，再试算</h3><p>首页按类别查看参考价。修改运行小时数，点击「试算」可填入计算器。点击星标把方案保存在当前设备，用「只看收藏」对比备选。</p><h3>按任务选择工具</h3><p>打开<a href="../tools/">工具箱</a>，可估算显存、训练、图片、视频和 API 调用成本。分享按钮只发送工具链接。</p>
+ <h3>保存后再比较</h3><p>在计算器里保存一份方案，然后改用量、报价或显存配置，即可逐项对照。<a href="../tools/#saved">我的方案</a>保留在本机，公共分享链接不携带个人数值。</p>
+ <h3>估算一次任务的费用</h3><p>选择接近的示例，改成你的整机报价和时长。填入镜像加价和超出免费额度的存储容量。不用的项目填 0。点击字段旁的问号可以查看示例。</p>
+ <h3>按预算反推时长</h3><p>在计算器下方输入预算。先预留关机后保留磁盘的费用，再按剩余金额估算可运行的整分钟数。</p>
+ <h3>对比服务</h3><p>在<a href="../services/">服务对比</a>页勾选两项服务，点击「开始对比」。价格和库存请以服务商页面为准。</p>
+ <details><summary>计算依据<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><p>算力和镜像按运行时长计费，收费存储空间在开机及关机保留期间都计费。</p>
+ <p>总费用 =（整机单价 + 镜像加价）× 运行时长 + 收费存储空间 × 存储单价 ×（运行时长 + 关机后保留时长）</p>
+ <p>按小时计费示例，未计优惠券、包期、个人镜像存储与其他增值服务。结果四舍五入至分，实际金额以平台账单为准。</p></details></dialog>
+ <dialog id="policy" aria-labelledby="policyTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="policyTitle">隐私与合作说明</h2><p>试算数值只在浏览器计算。页面不向本站后台提交试算数据或点击记录。打开外部链接后，将访问对应服务商。主题、报价收藏和最近试算的三个工具保存在当前浏览器。最近记录不包含输入数值，可从首页清除。点击「保存方案」时才会在本机存下方案名称、输入与结果，可在「我的方案」中导出和删除。复制明细与导出文件含自填数据，请自行保管。</p><p>通过部分推广链接购买服务，本站可能获得佣金或平台额度。比价表展示的是注明日期的参考价。本站不处理支付、退款或账号登录。第三方服务的价格、隐私与退款规则由服务商提供。</p></dialog>
+ <div class="toast" role="status" hidden></div><script>function tick(){}
+const $=id=>document.getElementById(id);
+const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const one=s=>document.querySelector(s);
+const page=document.body.dataset.page;
+let timer;
+function show(text){
+ const t=one('.toast'); t.hidden=false;t.textContent=text;
+ clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2300);
+}
+function nav(){
+ if(page!=='home')return;
+ const section=location.hash==='#answers'?2:0;
+ all('.links a').forEach((a,i)=>i===section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+nav();window.addEventListener('hashchange',nav);
+function themeLabel(){
+ $('theme').setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'切换浅色模式':'切换深色模式');
+}
+themeLabel();
+$('theme').onclick=()=>{
+ const root=document.documentElement;
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+ try{localStorage.setItem('aiqa-theme',root.dataset.theme)}catch{}
+ themeLabel();
+};
+$('guide').onclick=()=>$('how').showModal();
+$('privacy').onclick=()=>$('policy').showModal();
+all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+all('dialog').forEach(d=>d.addEventListener('click',e=>{
+ const r=d.getBoundingClientRect();
+ if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
+}));
+// Shared matching for the home page and tool library. Searches stay on this page.
+function queryParts(raw){
+ const clean=raw.normalize('NFKC').toLowerCase().replace(/[\u200b-\u200f]/g,'').trim().slice(0,100);
+ if(!clean)return [];
+ const split=clean.replace(/(缓存命中率|缓存命中|命中率)/g,' 缓存 命中 ').replace(/(怎么选|如何选|选择|选购)/g,' 选卡 ').replace(/(多大|能跑|跑得动|能装下|够用|跑多大)/g,' 显存 ').replace(/(百万|一千|千)\s*(tokens?)/g,' $2 单价 ').replace(/按量计费/g,' 按量 费用 ').replace(/([a-z0-9])([\u3400-\u9fff])/g,'$1 $2')
+  .replace(/([\u3400-\u9fff])([a-z0-9])/g,'$1 $2')
+  .replace(/(?:帮我|我想|请问|可以|需要|怎么算|有多少|是多少|多少钱|能不能|要多少|该如何|怎么|怎样|多少|如何|能否|划算吗|吗|的)/g,' ')
+  .replace(/(?:显存|计费|价格|单价|时长|开销|花费|费用|成本|缓存|模型|比较|对比|比价|本地|租卡|每月|订阅|推理|部署|上下文|预算|账单|训练|吞吐|批量|编程|存储|流量|生成|视频|出图|图片|语音|回本|占用)/g,' $& ');
+ return [...new Set(split.split(/[\s,;，。?？！!、+/|]+/).map(s=>s.replace(/[_-]/g,'')).filter(s=>s&&!['用','大','算','在','和','与','一','看','不','个','要','了','中','单','一个','可','及','多','选','选用','租个'].includes(s)))].slice(0,12);
+}
+function rankedLinks(items,value){
+ const terms=queryParts(value);
+ if(!terms.length)return value.trim()?[]:items;
+ const synonyms={
+  费:'费用',开销:'费用',花费:'费用',价格:'报价',单价:'报价',计费:'费用',账单:'账单',
+  '租赁':'租卡','云':'云端','租':'租卡','对比':'比较','比价':'比较','比较':'比较',
+  内存:'显存',vram:'显存',显卡:'gpu',图像:'图片',生图:'图片',绘画:'图片',出图:'图片',
+  令牌:'token',tokens:'token',上下文:'上下文','context':'上下文','cache':'缓存',付费:'费用'
+ };
+ const normalize=x=>x.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'');
+ const whole=normalize(value);
+ const ranked=[];
+ items.forEach((item,order)=>{
+  const primary=normalize(item.querySelector('strong')?.textContent||'');
+  const secondary=normalize(item.textContent);
+  const tags=normalize(item.dataset.terms||'');
+  const exact=primary===whole?120:primary.includes(whole)?65:secondary.includes(whole)?35:0;
+  let matches=0,score=exact;
+  for(const term of terms){
+   const choices=[term];
+   if(Object.hasOwn(synonyms,term))choices.push(synonyms[term]);
+   if(/^\d+g(b|ib)?$/.test(term))choices.push('显存');
+   if(/^\d+(?:\.\d+)?b$/.test(term))choices.push('显存');
+   if(/^[0-9]+(bit|bits)$/.test(term))choices.push('量化');
+   const points=Math.max(...choices.map(s=>primary.includes(s)?18:secondary.includes(s)?11:tags.includes(s)?5:0));
+   if(points)matches++;
+   score+=points;
+  }
+  if(item.dataset.id?.startsWith('question-')&&!/问答|为什么|为何|怎么回事|原因/.test(value))score-=12;
+  if(matches)ranked.push({item,matches,score,order});
+ });
+ const best=ranked.reduce((n,i)=>Math.max(n,i.matches),0);
+ const enough=terms.length<3?terms.length:Math.ceil(terms.length*.6);
+ return ranked.filter(r=>r.matches===best&&(r.matches>=enough||r.score>=35))
+  .sort((a,b)=>b.score-a.score||a.order-b.order).map(r=>r.item);
+}
+function searchShortcut(input){
+ document.addEventListener('keydown',event=>{
+  const {target}=event;
+  if(event.isComposing||event.ctrlKey||event.metaKey||event.altKey||target.isContentEditable||
+    /^(INPUT|SELECT|TEXTAREA)$/.test(target.nodeName)||one('dialog[open]'))return;
+  if(event.key==='/'){event.preventDefault();input.focus();input.select()}
+ });
+}
+if($('toolSearch')){
+ const choices=all('[data-topic-filter]'),items=all('[data-topic]'),search=$('toolSearch');
+ const grid=items[0].parentElement;
+ let matches=items;
+ function matchTools(){
+  const topic=choices.find(b=>b.dataset.topicFilter===location.hash.slice(1))?.dataset.topicFilter||'all';
+  const query=search.value.trim();
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topicFilter===topic)));
+  const ranked=rankedLinks(items,query);
+  matches=ranked.filter(a=>topic==='all'||topic===a.dataset.topic);
+  for(const item of items)item.hidden=!matches.includes(item);
+  for(const item of matches)grid.append(item);
+  $('found').textContent='共 '+matches.length+(page==='questions'?' 篇问答':' 个工具');
+  $('noneFound').hidden=matches.length!==0;
+  $('acrossTopics').hidden=!(query&&topic!=='all'&&ranked.length>matches.length);
+  $('acrossTopics').textContent='查看全部分类的 '+ranked.length+' 项';
+ }
+ choices.forEach(b=>b.onclick=()=>{location.hash=b.dataset.topicFilter;matchTools()});
+ search.oninput=matchTools;
+ search.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter'&&matches.length){e.preventDefault();matches[0].click()}
+  if(e.key==='Escape'){search.value='';matchTools()}
+  if(e.key==='ArrowDown'&&matches.length){e.preventDefault();matches[0].focus()}
+ };
+ searchShortcut(search);
+ $('acrossTopics').onclick=()=>{location.hash='all';matchTools();search.focus()};
+ $('clearTools').onclick=()=>{search.value='';location.hash='all';matchTools();search.focus()};
+ window.addEventListener('hashchange',matchTools);matchTools();
+}</script></body></html>
