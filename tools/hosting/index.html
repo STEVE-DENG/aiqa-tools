@@ -291,7 +291,7 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
 .standalone .net-group .fields{margin-top:10px;gap:14px}
 .net-group+.net-group{border-top:1px solid var(--line);padding-top:18px}
 .meter-options{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:17px;color:var(--muted);font-size:13px}
-.meter-options span{margin-right:5px}
+.meter-options span{margin-right:5px}.meter-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .meter-options button{border-radius:10px;min-height:37px;padding:7px 11px;color:var(--fg);background:var(--light);font-size:13px}
 .meter-options button:hover,.meter-options [aria-pressed=true]{color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,var(--line))}
 #netScenarios{margin:20px 0 6px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -303,7 +303,7 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
 #netScenarios thead th{color:var(--muted);font-size:12px}
 #netScenarios tbody [data-current=true] :is(td,th){font-weight:650;color:var(--accent)}
 #netScenarios td[style]{background:linear-gradient(to right,var(--soft) 0 var(--share),transparent var(--share) 100%)}
-@media(max-width:680px){.meter-options span{width:100%;margin:0}.meter-options button{font-size:12px;min-height:40px;padding:8px}.standalone .net-group .fields{gap:12px 10px}.net-group h3{font-size:15px}#netScenarios :is(td,th){padding:9px 2px}#netScenarios{font-size:12px}#netScenarios thead th{font-size:11px}}
+@media(max-width:680px){.meter-options span{display:block;width:100%;margin:0 0 7px}.meter-options{display:block}.meter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}.meter-options[data-count="4"] .meter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.meter-options button{display:block;width:100%;min-width:0;font-size:12px;min-height:42px;padding:8px 3px;line-height:1.4}.standalone .net-group .fields{gap:12px 10px}.net-group h3{font-size:15px}#netScenarios :is(td,th){padding:9px 2px}#netScenarios{font-size:12px}#netScenarios thead th{font-size:11px}}
 @media(max-width:370px){.meter-options{gap:4px}.meter-options button{padding:7px 6px}.net-group h3{flex-wrap:wrap;gap:4px 8px}.standalone .net-group .field>label{font-size:12px}}
 #netScenarios.sheet-scenarios th:first-child{width:23%}
 #netScenarios.sheet-scenarios th:last-child{width:27%}
@@ -320,9 +320,9 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
  <div class="grid standalone"><section class="panel config" aria-labelledby="inputs-title">
  <div class="heading"><h2 id="inputs-title"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5m0-2v4m4-2h9M3 12h10m4-2v4m0-2h4M3 18h5m0-2v4m4-2h9"/></svg>用量与报价</h2><button class="quiet" id="again"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重置</button></div>
  <a class="peek cost-peek" href="#estimate"><span><span id="peekMetric">使用期内差额</span> <b id="monthlyDiff">B 省 ¥349.00</b></span><span>明细<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
- <div class="meter-options" role="group" aria-label="选择使用时长">
+ <div class="meter-options" data-count="4" role="group" aria-label="选择使用时长">
   <span>使用时长</span>
-  <button type="button" data-net-choice="12">1 年</button><button type="button" data-net-choice="24">2 年</button><button type="button" data-net-choice="36">3 年</button><button type="button" data-net-choice="60">5 年</button></div><section class="net-group"><h3>使用期限<small>最长 120 个月</small></h3>
+  <div class="meter-row"><button type="button" data-net-choice="12">1 年</button><button type="button" data-net-choice="24">2 年</button><button type="button" data-net-choice="36">3 年</button><button type="button" data-net-choice="60">5 年</button></div></div><section class="net-group"><h3>使用期限<small>最长 120 个月</small></h3>
   <div class="fields"><div class="field"><label for="val0">计划使用时长</label><div class="input"><input type="number" inputmode="numeric" id="val0" data-order="0" value="36" min="1" max="120" step="1" required aria-describedby="u0 e0"><span id="u0">月</span></div><span class="field-error" id="e0" hidden></span></div></div>
   <p>比较迁移和留下时，原方案的已付部分无需再次计价。</p></section><section class="net-group"><h3>方案 A<small>当前主机或首购优惠</small></h3>
   <div class="fields"><div class="field"><label for="val1">A 首期总价</label><div class="input"><input type="number" inputmode="decimal" id="val1" data-order="1" value="99" min="0" max="1000000000" step="any" required aria-describedby="u1 e1"><span id="u1">元</span></div><span class="field-error" id="e1" hidden></span></div><div class="field"><label for="val2">A 首期时长</label><div class="input"><input type="number" inputmode="numeric" id="val2" data-order="2" value="12" min="1" max="120" step="1" required aria-describedby="u2 e2"><span id="u2">月</span></div><span class="field-error" id="e2" hidden></span></div><div class="field"><label for="val3">A 每次续费总价</label><div class="input"><input type="number" inputmode="decimal" id="val3" data-order="3" value="480" min="0" max="1000000000" step="any" required aria-describedby="u3 e3"><span id="u3">元</span></div><span class="field-error" id="e3" hidden></span></div><div class="field"><label for="val4">A 每次续费时长</label><div class="input"><input type="number" inputmode="numeric" id="val4" data-order="4" value="12" min="1" max="120" step="1" required aria-describedby="u4 e4"><span id="u4">月</span></div><span class="field-error" id="e4" hidden></span></div><div class="field"><label for="val5">A 每月附加费</label><div class="input"><input type="number" inputmode="decimal" id="val5" data-order="5" value="0" min="0" max="1000000000" step="any" required aria-describedby="u5 e5"><span id="u5">元</span></div><span class="field-error" id="e5" hidden></span></div><div class="field"><label for="val6">A 一次性迁移费</label><div class="input"><input type="number" inputmode="decimal" id="val6" data-order="6" value="0" min="0" max="1000000000" step="any" required aria-describedby="u6 e6"><span id="u6">元</span></div><span class="field-error" id="e6" hidden></span></div></div>
@@ -369,7 +369,7 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
 
  <section class="explainer panel"><h2>怎么算的？</h2><p>首期按整期付，超过首期后的每段续费按整期向上取整。合计还包括一次性迁移费及计划使用月数内的每月附加费。折月成本按计划实际使用的月数分摊。</p><p>首期总价可填 0 来模拟剩余的已付期限。续费价格假设不变，未算提前退款或可折抵的剩余价值。仅对比同地区、同配置且满足峰值和存储需求的方案，额外带宽和备份不要重复计费。</p></section>
  <section class="follow-reading"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>相关问答</h2>
- <a href="../../qa/hosting-renewal/"><span>云服务器首年 99 元，续费时迁移还是留下？</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></section><section class="shelf"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>接着算一算</h2><a href="../../tools/">全部工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="tool-grid"><a class="panel tool-card" data-topic="net" data-tool="bandwidth" data-terms="bandwidth 把 Mbps 换算为每月可传的 GB，结合每天的传输时段、峰值、免费额度和按量单价，检查带宽够不够、每月多少流量回本。 云与网络 带宽 宽带 网速 Mbps MB GB 固定 流量 支出 临界点 出网 传输 服务器 按量 峰值 计费 成本 网络 换算" href="../../tools/bandwidth/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg></span><div><strong>带宽和流量比价</strong><p>云服务器选固定带宽还是按流量付费？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="net" data-tool="cdn" data-terms="cdn 分开填写请求和流量命中率，比较直连与 CDN 的下行流量、回源、HTTPS 请求和存储月费，算出流量命中率的分界点。 云与网络 OSS COS S3 对象存储 直连 源站 图片 文件 费用 下载 流量 回源 CDN 缓存 命中率 域名 价格 HTTPS 边缘 请求 分发 成本" href="../../tools/cdn/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16m0-10a7 7 0 0 0 7 7h5m-4-4 4 4-4 4M3 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg></span><div><strong>对象存储与 CDN 费用</strong><p>图片放在对象存储，接 CDN 能省多少钱？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="gpu" data-tool="storage" data-terms="storage 扣除免费容量，算出关机期间每天和整个保留期的存储费。 显存与算力 " href="../../tools/storage/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0Zm0 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span><div><strong>关机留盘费用</strong><p>GPU 关机后，保留磁盘还花多少钱？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section></main>
+ <a href="../../qa/hosting-renewal/"><span>云服务器首年 99 元，续费时迁移还是留下？</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></section><section class="shelf"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>接着算一算</h2><a href="../../tools/">全部工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="tool-grid"><a class="panel tool-card" data-topic="net" data-tool="bandwidth" data-terms="bandwidth 把 Mbps 换算为每月可传的 GB，结合每天的传输时段、峰值、免费额度和按量单价，检查带宽够不够、每月多少流量回本。 云与网络 带宽 宽带 网速 Mbps MB GB 固定 流量 支出 临界点 出网 传输 服务器 按量 峰值 计费 成本 网络 换算" href="../../tools/bandwidth/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg></span><div><strong>带宽和流量比价</strong><p>云服务器选固定带宽还是按流量付费？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="net" data-tool="cdn" data-terms="cdn 分开填写请求和流量命中率，比较直连与 CDN 的下行流量、回源、HTTPS 请求和存储月费，算出流量命中率的分界点。 云与网络 OSS COS S3 对象存储 直连 源站 图片 文件 费用 下载 流量 回源 CDN 缓存 命中率 域名 价格 HTTPS 边缘 请求 分发 成本" href="../../tools/cdn/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16m0-10a7 7 0 0 0 7 7h5m-4-4 4 4-4 4M3 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg></span><div><strong>对象存储与 CDN 费用</strong><p>图片放在对象存储，接 CDN 能省多少钱？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="gpu" data-tool="storage" data-terms="storage 扣除免费容量，算出关机期间每天和整个保留期的存储费。 显存与算力 磁盘 存储 空间 关机 费用 硬盘 租卡 租用 留盘" href="../../tools/storage/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0Zm0 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span><div><strong>关机留盘费用</strong><p>GPU 关机后，保留磁盘还花多少钱？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section></main>
  <footer><div class="wrap"><div><b>AI Q&amp;A</b><span>费用试算、服务对比与选型问答</span></div>
  <div><a href="../../services/">服务对比</a><a href="../../#gpu-detail">算力计算器</a><button id="privacy">隐私与合作说明</button></div></div></footer>
  <dialog id="how" aria-labelledby="howTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="howTitle">使用指南</h2>
@@ -579,6 +579,25 @@ function attachTransfer({fields,readValues}){
  const rounded=v=>Number(v.toPrecision(12));
  const pass=(key,[a,b,c,d,e,f,g,h,i,j])=>{
   switch(key){
+   case 'language-api':{
+    const r=translationUse(readValues());
+    return [{0:r.requests,1:g,2:h,3:0,4:i,5:i,6:j},'已带入总翻译份次、每份试译用量及 B 方案的输入输出单价，作为报价 A，先按无缓存估算。'];
+   }
+   case 'language-usage':{
+    const r=translationUse(readValues());
+    return [[r.input,0,0,0,r.output,r.requests,i,i,i,i,j,0,1],'已按各语种合计填入未缓存输入和输出。请求数暂按每份每语种一次计算，请按实际分段修正。'];
+   }
+   case 'take-video':return [{3:takeEstimate(readValues()).attempts},'已带入全部版本数，含未采用的版本。请按相同视频规格填写实测耗时，假设整批只启动一次。'];
+   case 'take-image':return [{0:takeEstimate(readValues()).attempts},'假设每版生成一张图，已带入含废片的总张数。请改成同规格的实测秒数和自己的租卡报价。'];
+   case 'video-take':return [{0:1,1:d,2:1},'假设这次生成的 '+d+' 版只留下了 1 版。平台的计费秒数、扣点和余额请按实际填写。'];
+   case 'speech-rental':return [{0:rounded(speechInvoice(readValues()).seconds/3600)},'已带入未经进位的原始音频总时长。若需分声道处理，请用相同声道和流程实测转写速度。'];
+   case 'rental-speech':return [{0:1,1:rounded(a*3600),2:0},'已把总时长按一条长录音带入。若有分段，请按实际条数和每条秒数拆开，以免漏掉最低收费。'];
+   case 'seat-a':
+   case 'seat-b':{
+    const r=seatQuote(readValues()),s=key==='seat-a'?r.a:r.b;
+    return [{0:r.n,1:s.seat,2:rounded(s.extra+(s.paid-r.n)*s.seat)},'已带入'+(key==='seat-a'?'独享':'共享')+'方案的在用人数、每席价格和额外支出。补充包与因起购多买的席位都计入团队额外费。'];
+   }
+   case 'coding-team':return [{0:a,2:0,4:b},'人数已填入轻量组，月费已填入 A。请按用量重新分组，另填额度和补充包报价。原额外用量费不再重复计入。'];
    case 'job-picker':{
     const x=affordableJob(readValues());
     if(!x.batches||x.minimum>x.actual*60)return;
@@ -861,6 +880,11 @@ const num=(v,n=2)=>v.toLocaleString('zh-CN',{maximumFractionDigits:n});
 function uniqueNumbers(vals){return [...new Set(vals)].sort((a,b)=>a-b)}
 function sheetOutput(id,v){
  switch(id){
+  case 'translation':return languageSheet(v);
+  case 'take-budget':return takeSheet(v);
+  case 'speech-api':return speechApiSheet(v);
+  case 'voice-meter':return voiceSheet(v);
+  case 'team-seats':return teamSheet(v);
   case 'run-budget':return runBudgetSheet(v);
   case 'conversation':return conversationSheet(v);
   case 'cache-life':return cacheSheet(v);
@@ -869,7 +893,7 @@ function sheetOutput(id,v){
 function solve(id,values){
  const [a,b,c,d,e,f,g,h,i,j]=values;
  switch(id){
-  case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
+  case 'translation':case 'take-budget':case 'voice-meter':case 'speech-api':case 'team-seats':case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
   case 'cdn':case 'bandwidth':case 'hosting':return tariffRows(id,values,money,num,diff);
   case 'usage':return billRows(values,money,num,diff);
   case 'gpu-fit':return gpuFitRows(values,money,num,time);
@@ -978,7 +1002,8 @@ if($('again')){
  }
  function recalculate(state='edit'){
   const values=readValues();
-  const issues=typeof checkCombinations==='function'?checkCombinations(values):{};
+  const issues=page==='translation'?languageIssues(values):page==='take-budget'?takeIssues(values):page==='speech-api'?speechIssues(values):
+    typeof checkCombinations==='function'?checkCombinations(values):{};
   const bad=fields.filter(n=>!n.validity.valid||issues[n.dataset.order]);
   fields.forEach(n=>tell(n.dataset.order,inputProblem(n)||issues[n.dataset.order]));
   for(const n of bad){const more=n.closest('details');if(more)more.open=true}
@@ -989,7 +1014,8 @@ if($('again')){
   $('peekMetric').textContent=results?results[0][0]:'试算结果';
   const max=results?Math.max(...results.map(r=>r[2]??0))||1:1;
   all('.results>div').forEach((row,i)=>{
-   if(results)row.querySelector('dt').textContent=results[i][0];
+   row.hidden=!results&&i>0;
+   row.querySelector('dt').textContent=results?results[i][0]:'请先修正输入';
    row.querySelector('dd').textContent=results?results[i][1]:'—';
    const bar=row.querySelector('.amount-bar i');
    if(bar)bar.style.width=(results?100*results[i][2]/max:0)+'%';
@@ -1010,6 +1036,7 @@ if($('again')){
  };
  const controller={field,apply,readValues,fields,updates};
  if(page==='vram')updates.push(attachMemory(controller));
+ if(typeof attachCounter==='function')updates.push(attachCounter(controller));
  if(typeof attachExtra==='function')updates.push(attachExtra(controller));
  updates.push(attachTransfer(controller));
  const book=attachPlans(controller);

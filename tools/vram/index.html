@@ -675,6 +675,25 @@ function attachTransfer({fields,readValues}){
  const rounded=v=>Number(v.toPrecision(12));
  const pass=(key,[a,b,c,d,e,f,g,h,i,j])=>{
   switch(key){
+   case 'language-api':{
+    const r=translationUse(readValues());
+    return [{0:r.requests,1:g,2:h,3:0,4:i,5:i,6:j},'已带入总翻译份次、每份试译用量及 B 方案的输入输出单价，作为报价 A，先按无缓存估算。'];
+   }
+   case 'language-usage':{
+    const r=translationUse(readValues());
+    return [[r.input,0,0,0,r.output,r.requests,i,i,i,i,j,0,1],'已按各语种合计填入未缓存输入和输出。请求数暂按每份每语种一次计算，请按实际分段修正。'];
+   }
+   case 'take-video':return [{3:takeEstimate(readValues()).attempts},'已带入全部版本数，含未采用的版本。请按相同视频规格填写实测耗时，假设整批只启动一次。'];
+   case 'take-image':return [{0:takeEstimate(readValues()).attempts},'假设每版生成一张图，已带入含废片的总张数。请改成同规格的实测秒数和自己的租卡报价。'];
+   case 'video-take':return [{0:1,1:d,2:1},'假设这次生成的 '+d+' 版只留下了 1 版。平台的计费秒数、扣点和余额请按实际填写。'];
+   case 'speech-rental':return [{0:rounded(speechInvoice(readValues()).seconds/3600)},'已带入未经进位的原始音频总时长。若需分声道处理，请用相同声道和流程实测转写速度。'];
+   case 'rental-speech':return [{0:1,1:rounded(a*3600),2:0},'已把总时长按一条长录音带入。若有分段，请按实际条数和每条秒数拆开，以免漏掉最低收费。'];
+   case 'seat-a':
+   case 'seat-b':{
+    const r=seatQuote(readValues()),s=key==='seat-a'?r.a:r.b;
+    return [{0:r.n,1:s.seat,2:rounded(s.extra+(s.paid-r.n)*s.seat)},'已带入'+(key==='seat-a'?'独享':'共享')+'方案的在用人数、每席价格和额外支出。补充包与因起购多买的席位都计入团队额外费。'];
+   }
+   case 'coding-team':return [{0:a,2:0,4:b},'人数已填入轻量组，月费已填入 A。请按用量重新分组，另填额度和补充包报价。原额外用量费不再重复计入。'];
    case 'job-picker':{
     const x=affordableJob(readValues());
     if(!x.batches||x.minimum>x.actual*60)return;
@@ -957,6 +976,11 @@ const num=(v,n=2)=>v.toLocaleString('zh-CN',{maximumFractionDigits:n});
 function uniqueNumbers(vals){return [...new Set(vals)].sort((a,b)=>a-b)}
 function sheetOutput(id,v){
  switch(id){
+  case 'translation':return languageSheet(v);
+  case 'take-budget':return takeSheet(v);
+  case 'speech-api':return speechApiSheet(v);
+  case 'voice-meter':return voiceSheet(v);
+  case 'team-seats':return teamSheet(v);
   case 'run-budget':return runBudgetSheet(v);
   case 'conversation':return conversationSheet(v);
   case 'cache-life':return cacheSheet(v);
@@ -965,7 +989,7 @@ function sheetOutput(id,v){
 function solve(id,values){
  const [a,b,c,d,e,f,g,h,i,j]=values;
  switch(id){
-  case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
+  case 'translation':case 'take-budget':case 'voice-meter':case 'speech-api':case 'team-seats':case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
   case 'cdn':case 'bandwidth':case 'hosting':return tariffRows(id,values,money,num,diff);
   case 'usage':return billRows(values,money,num,diff);
   case 'gpu-fit':return gpuFitRows(values,money,num,time);
@@ -1074,7 +1098,8 @@ if($('again')){
  }
  function recalculate(state='edit'){
   const values=readValues();
-  const issues=typeof checkCombinations==='function'?checkCombinations(values):{};
+  const issues=page==='translation'?languageIssues(values):page==='take-budget'?takeIssues(values):page==='speech-api'?speechIssues(values):
+    typeof checkCombinations==='function'?checkCombinations(values):{};
   const bad=fields.filter(n=>!n.validity.valid||issues[n.dataset.order]);
   fields.forEach(n=>tell(n.dataset.order,inputProblem(n)||issues[n.dataset.order]));
   for(const n of bad){const more=n.closest('details');if(more)more.open=true}
@@ -1085,7 +1110,8 @@ if($('again')){
   $('peekMetric').textContent=results?results[0][0]:'试算结果';
   const max=results?Math.max(...results.map(r=>r[2]??0))||1:1;
   all('.results>div').forEach((row,i)=>{
-   if(results)row.querySelector('dt').textContent=results[i][0];
+   row.hidden=!results&&i>0;
+   row.querySelector('dt').textContent=results?results[i][0]:'请先修正输入';
    row.querySelector('dd').textContent=results?results[i][1]:'—';
    const bar=row.querySelector('.amount-bar i');
    if(bar)bar.style.width=(results?100*results[i][2]/max:0)+'%';
@@ -1106,6 +1132,7 @@ if($('again')){
  };
  const controller={field,apply,readValues,fields,updates};
  if(page==='vram')updates.push(attachMemory(controller));
+ if(typeof attachCounter==='function')updates.push(attachCounter(controller));
  if(typeof attachExtra==='function')updates.push(attachExtra(controller));
  updates.push(attachTransfer(controller));
  const book=attachPlans(controller);

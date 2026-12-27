@@ -330,7 +330,7 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
   <button type="button" class="line-button" data-close>取消</button><button type="button" class="cta" id="confirmDelete">确认删除</button></div></dialog>
 
  <section class="explainer panel"><h2>怎么算的？</h2><p>单次费用等于输入和输出各自的 Token 数乘以对应的每百万单价，再除以一百万。按调用次数折算每月费用。</p><p>两种单价请统一为人民币每百万 Token 的价格。如果账单单列缓存、思考或工具调用费用，先把这些费用换算到平均价格中。</p></section>
- <section class="shelf"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>接着算一算</h2><a href="../../tools/">全部工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="tool-grid"><a class="panel tool-card" data-topic="api" data-tool="conversation" data-terms="conversation 按每轮重发的历史、固定提示和缓存命中，计算每月 Token 与费用、上下文首次超限的轮次，对比只保留最近几轮。 模型 API 多轮对话 提示词 上下文 上限 截断 聊天 累计 大模型 账单 成本 历史 滚动窗口 tokens" href="../../tools/conversation/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span><div><strong>多轮对话成本</strong><p>多轮对话会用多少 Token？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="api" data-tool="usage" data-terms="usage 在本机导入脱敏的 usage JSON 或手填用量，分开核算普通输入、缓存读取、长短写入、输出与其他费用，避免重复计价。 模型 API API token input output 账单 导入 json JSONL 费用 缓存 命中 读写 计费 usage 明细 推理思考 缓存写入 缓存 读取 复算 成本" href="../../tools/usage/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><strong>Token 明细复算</strong><p>API 账单里的缓存读写和推理 Token 怎么算？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="gpu" data-tool="inference" data-terms="inference 根据持续输出速度和整机报价，估算运行时长和每百万输出成本。 显存与算力 " href="../../tools/inference/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg></span><div><strong>推理吞吐与费用</strong><p>批量推理一百万 Token 多少钱？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="shop" data-tool="subscription" data-terms="subscription 把月费、套餐额度和超额价格放在一起比较，找出订阅更省或同价的完整用量区间。 工具订阅 " href="../../tools/subscription/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg></span><div><strong>订阅回本次数</strong><p>AI 工具按次付费还是订阅更划算？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="api" data-tool="api-compare" data-terms="api-compare 输入两组每百万 Token 单价，按相同调用量比较输入、缓存命中和输出费用，查看月费差额。 模型 API 缓存 命中 折扣 费用 按量 token 计价 价格 对比 比价 接口 报价 成本 对照 cache API价格 huancun" href="../../tools/api-compare/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg></span><div><strong>API 报价对比</strong><p>两套模型 API 报价，算上缓存后哪套更省？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section></main>
+ <section class="shelf"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>接着算一算</h2><a href="../../tools/">全部工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="tool-grid"><a class="panel tool-card" data-topic="api" data-tool="conversation" data-terms="conversation 按每轮重发的历史、固定提示和缓存命中，计算每月 Token 与费用、上下文首次超限的轮次，对比只保留最近几轮。 模型 API 多轮对话 提示词 上下文 上限 截断 聊天 累计 大模型 账单 成本 历史 滚动窗口 tokens" href="../../tools/conversation/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span><div><strong>多轮对话成本</strong><p>多轮对话会用多少 Token？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="api" data-tool="usage" data-terms="usage 在本机导入脱敏的 usage JSON 或手填用量，分开核算普通输入、缓存读取、长短写入、输出与其他费用，避免重复计价。 模型 API API token input output 账单 导入 json JSONL 费用 缓存 命中 读写 计费 usage 明细 推理思考 缓存写入 缓存 读取 复算 成本" href="../../tools/usage/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><strong>Token 明细复算</strong><p>API 账单里的缓存读写和推理 Token 怎么算？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="api" data-tool="translation" data-terms="translation 核对每份原稿的字符数，算入多语种、逐份最低收费和共享免费额度。把同一份试译账单与按字符报价并排比较。 模型 API 网页翻译 机器翻译 文档 PDF 原稿 多语言 字符 字数 token Translate 翻译引擎 月费 费用 预算 消耗 额度 免费 浏览器 双语 字幕 文本 语言 价格 语种 计费 最低" href="../../tools/translation/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg></span><div><strong>翻译费用与免费额度</strong><p>批量翻译网页或文档，按字符还是 Token 更省？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="api" data-tool="api-compare" data-terms="api-compare 输入两组每百万 Token 单价，按相同调用量比较输入、缓存命中和输出费用，查看月费差额。 模型 API 缓存 命中 折扣 费用 按量 token 计价 价格 对比 比价 接口 报价 成本 对照 cache API价格 huancun" href="../../tools/api-compare/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg></span><div><strong>API 报价对比</strong><p>两套模型 API 报价，算上缓存后哪套更省？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section></main>
  <footer><div class="wrap"><div><b>AI Q&amp;A</b><span>费用试算、服务对比与选型问答</span></div>
  <div><a href="../../services/">服务对比</a><a href="../../#gpu-detail">算力计算器</a><button id="privacy">隐私与合作说明</button></div></div></footer>
  <dialog id="how" aria-labelledby="howTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="howTitle">使用指南</h2>
@@ -418,6 +418,25 @@ function attachTransfer({fields,readValues}){
  const rounded=v=>Number(v.toPrecision(12));
  const pass=(key,[a,b,c,d,e,f,g,h,i,j])=>{
   switch(key){
+   case 'language-api':{
+    const r=translationUse(readValues());
+    return [{0:r.requests,1:g,2:h,3:0,4:i,5:i,6:j},'已带入总翻译份次、每份试译用量及 B 方案的输入输出单价，作为报价 A，先按无缓存估算。'];
+   }
+   case 'language-usage':{
+    const r=translationUse(readValues());
+    return [[r.input,0,0,0,r.output,r.requests,i,i,i,i,j,0,1],'已按各语种合计填入未缓存输入和输出。请求数暂按每份每语种一次计算，请按实际分段修正。'];
+   }
+   case 'take-video':return [{3:takeEstimate(readValues()).attempts},'已带入全部版本数，含未采用的版本。请按相同视频规格填写实测耗时，假设整批只启动一次。'];
+   case 'take-image':return [{0:takeEstimate(readValues()).attempts},'假设每版生成一张图，已带入含废片的总张数。请改成同规格的实测秒数和自己的租卡报价。'];
+   case 'video-take':return [{0:1,1:d,2:1},'假设这次生成的 '+d+' 版只留下了 1 版。平台的计费秒数、扣点和余额请按实际填写。'];
+   case 'speech-rental':return [{0:rounded(speechInvoice(readValues()).seconds/3600)},'已带入未经进位的原始音频总时长。若需分声道处理，请用相同声道和流程实测转写速度。'];
+   case 'rental-speech':return [{0:1,1:rounded(a*3600),2:0},'已把总时长按一条长录音带入。若有分段，请按实际条数和每条秒数拆开，以免漏掉最低收费。'];
+   case 'seat-a':
+   case 'seat-b':{
+    const r=seatQuote(readValues()),s=key==='seat-a'?r.a:r.b;
+    return [{0:r.n,1:s.seat,2:rounded(s.extra+(s.paid-r.n)*s.seat)},'已带入'+(key==='seat-a'?'独享':'共享')+'方案的在用人数、每席价格和额外支出。补充包与因起购多买的席位都计入团队额外费。'];
+   }
+   case 'coding-team':return [{0:a,2:0,4:b},'人数已填入轻量组，月费已填入 A。请按用量重新分组，另填额度和补充包报价。原额外用量费不再重复计入。'];
    case 'job-picker':{
     const x=affordableJob(readValues());
     if(!x.batches||x.minimum>x.actual*60)return;
@@ -700,6 +719,11 @@ const num=(v,n=2)=>v.toLocaleString('zh-CN',{maximumFractionDigits:n});
 function uniqueNumbers(vals){return [...new Set(vals)].sort((a,b)=>a-b)}
 function sheetOutput(id,v){
  switch(id){
+  case 'translation':return languageSheet(v);
+  case 'take-budget':return takeSheet(v);
+  case 'speech-api':return speechApiSheet(v);
+  case 'voice-meter':return voiceSheet(v);
+  case 'team-seats':return teamSheet(v);
   case 'run-budget':return runBudgetSheet(v);
   case 'conversation':return conversationSheet(v);
   case 'cache-life':return cacheSheet(v);
@@ -708,7 +732,7 @@ function sheetOutput(id,v){
 function solve(id,values){
  const [a,b,c,d,e,f,g,h,i,j]=values;
  switch(id){
-  case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
+  case 'translation':case 'take-budget':case 'voice-meter':case 'speech-api':case 'team-seats':case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
   case 'cdn':case 'bandwidth':case 'hosting':return tariffRows(id,values,money,num,diff);
   case 'usage':return billRows(values,money,num,diff);
   case 'gpu-fit':return gpuFitRows(values,money,num,time);
@@ -817,7 +841,8 @@ if($('again')){
  }
  function recalculate(state='edit'){
   const values=readValues();
-  const issues=typeof checkCombinations==='function'?checkCombinations(values):{};
+  const issues=page==='translation'?languageIssues(values):page==='take-budget'?takeIssues(values):page==='speech-api'?speechIssues(values):
+    typeof checkCombinations==='function'?checkCombinations(values):{};
   const bad=fields.filter(n=>!n.validity.valid||issues[n.dataset.order]);
   fields.forEach(n=>tell(n.dataset.order,inputProblem(n)||issues[n.dataset.order]));
   for(const n of bad){const more=n.closest('details');if(more)more.open=true}
@@ -828,7 +853,8 @@ if($('again')){
   $('peekMetric').textContent=results?results[0][0]:'试算结果';
   const max=results?Math.max(...results.map(r=>r[2]??0))||1:1;
   all('.results>div').forEach((row,i)=>{
-   if(results)row.querySelector('dt').textContent=results[i][0];
+   row.hidden=!results&&i>0;
+   row.querySelector('dt').textContent=results?results[i][0]:'请先修正输入';
    row.querySelector('dd').textContent=results?results[i][1]:'—';
    const bar=row.querySelector('.amount-bar i');
    if(bar)bar.style.width=(results?100*results[i][2]/max:0)+'%';
@@ -849,6 +875,7 @@ if($('again')){
  };
  const controller={field,apply,readValues,fields,updates};
  if(page==='vram')updates.push(attachMemory(controller));
+ if(typeof attachCounter==='function')updates.push(attachCounter(controller));
  if(typeof attachExtra==='function')updates.push(attachExtra(controller));
  updates.push(attachTransfer(controller));
  const book=attachPlans(controller);

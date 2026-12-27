@@ -224,67 +224,158 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
 .commercial{font-size:12px;color:var(--muted);display:block;margin-top:10px;line-height:1.65}
 .market>.commercial,[data-page=services] .notice+.commercial{margin:0 0 10px}
 .gpu-choices>.commercial{text-align:center}
-.reading aside .commercial{margin-bottom:0}</style></head>
+.reading aside .commercial{margin-bottom:0}.service-head{padding:clamp(28px,4vw,55px) 0 29px}
+.service-head p{margin-top:10px;color:var(--fg);font-size:16px}
+.service-jumps{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:16px}
+.service-jumps a,.service-jumps button,.service-source,.destination a,.compare-options button,.service-trial a{display:inline-flex;gap:5px;align-items:center;min-height:38px;font-size:14px;font-weight:600;color:var(--accent)}
+.service-jumps button,.service-trial a{padding:8px 12px;background:var(--soft);border-radius:10px}
+.service-jumps a:hover,.service-source:hover,.destination a:hover,.service-trial a:hover{text-decoration:underline;text-underline-offset:4px}
+.service-status{margin:14px 0 11px;display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;font-size:14px;color:var(--fg)}
+.service-status select{width:min(236px,64%);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 9px;font:inherit;border-radius:10px;min-height:40px}
+.service-status button{color:var(--accent);min-height:38px}
+.service-status #matches{margin-left:auto;color:var(--muted)}
+.service-disclaimer{display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:space-between;color:var(--muted);font-size:12.5px;line-height:1.6;margin-bottom:14px}
+.service-disclaimer .commercial{margin:0;font-size:inherit}
+.service-filters button{white-space:nowrap;min-height:42px}
+.partner .brandrow{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.partner h2,.partner small,.partner .check-price{overflow-wrap:anywhere}
+.rate-copy{margin:18px 0;padding:13px 15px;border-radius:12px;display:grid;gap:4px;background:var(--light)}
+.rate-copy b{font-size:20px;letter-spacing:-.02em;line-height:1.3}
+.rate-copy span{font-size:13px;color:var(--fg)}
+.criteria{display:grid;gap:9px;font-size:14px;line-height:1.65}
+.criteria>div{display:grid;gap:10px;grid-template-columns:2em minmax(0,1fr)}
+.criteria small{padding-top:2px;font-size:12px;color:var(--muted)}
+.service-caveat{margin:12px 0 10px}
+.service-caveat summary{display:flex;align-items:center;gap:4px;color:var(--accent);list-style:none;font-size:13px;min-height:36px}
+.service-caveat[open] svg{transform:rotate(90deg)}.service-caveat a svg{transform:none}
+.service-caveat p{margin:6px 0;font-size:13px}.service-source{font-size:13px}
+.service-trial{margin-top:auto;padding:8px 0 16px}
+.service-trial a{width:100%;min-height:42px;justify-content:center}
+.partner .destination{display:grid;align-items:center;gap:8px;grid-template-columns:1fr auto;margin-top:0;padding-top:12px}
+.partner .destination a{white-space:nowrap}.partner .pick{justify-self:start;white-space:nowrap;min-height:40px}
+.compare-options{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:14px 0 6px}
+.compare-options label{display:inline-flex;gap:7px;align-items:center;margin:0;min-height:40px;font-size:14px}
+.compare-options input{width:17px;height:17px;accent-color:var(--accent)}
+#comparison-note{color:var(--muted);font-size:13px;line-height:1.6}
+#comparison{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+#pair{margin-top:10px}
+#pair>div{grid-template-columns:repeat(2,minmax(0,1fr));line-height:1.66;font-size:14px}
+#pair>div:first-child{position:sticky;top:0;background:var(--surface);z-index:1;padding:12px 0;font-size:17px;line-height:1.38}
+#pair>div:first-child:before{position:absolute;inset:-32px 0 auto;height:32px;background:var(--surface);content:''}
+#pair h3{margin-top:14px}
+#pair a{min-height:40px;display:inline-flex;align-items:center;gap:4px}
+#pair svg{flex:none}
+@media(max-width:700px){
+ .service-head p{font-size:15px}.service-jumps{gap:8px 12px}.service-jumps button{width:100%;min-height:44px}
+ .service-head{padding-bottom:19px}.service-filters{padding-bottom:12px}.service-filters button{padding:9px 12px}
+ .service-status{column-gap:7px}.service-status select{font-size:16px;max-width:calc(100% - 123px)}
+ .service-status label{font-size:13px}.service-status #matches{white-space:nowrap}
+ .partner .destination .pick,.partner .destination a{min-height:44px}
+ .rate-copy{margin:13px 0}.service-trial{padding:2px 0 14px}
+ #comparison{padding:18px 16px}#pair>div{gap:13px;font-size:13.5px}#pair>div:first-child{font-size:16px}
+ #pair a{font-size:13px}#pair .check-price svg:first-child{display:none}
+ .tray{max-height:190px} .tray span{font-size:13px}
+}
+@media(max-width:389px){
+ .service-status label{position:absolute;clip-path:inset(100%);width:1px;height:1px}
+ .service-status select{max-width:calc(100% - 75px);width:75%}
+ .service-jumps a{font-size:13px}.service-disclaimer{font-size:12px}
+ .partner .destination{column-gap:6px}.tray{padding:9px;gap:10px}.tray .cta{white-space:nowrap}
+}
+.partner .brandrow>div,.service-filters>div{min-width:0}
+.partner .brandrow h2{display:block;overflow-wrap:break-word}
+.partner .brandrow{grid-template-columns:42px minmax(0,1fr)}
+.service-jumps a,.service-status label,.service-status button,.service-jumps button,.service-filters button,.partner .rate-copy span{white-space:nowrap}
+.service-jumps a,.service-jumps button,.service-status label,.service-status #matches{flex:none}
+.service-jumps button{min-height:42px}
+@media(min-width:821px){
+ .service-filters>div[role=group]{display:flex;flex-wrap:wrap}
+ .service-filters button{padding:9px 10px;flex:none;width:102px;display:block;height:42px;line-height:1.4}
+}
+@media(max-width:389px){
+ .service-filters>div>button{padding:8px 0}
+}
+.partner .rate-copy span{white-space:normal}
+.service-filters button{line-height:1.4}
+.service-filters .search{flex:none}
+.service-jumps button{justify-content:center}
+@media(min-width:701px){.service-jumps button{height:42px;width:220px;flex:none}}
+.service-head h1{text-wrap:balance}
+@media(min-width:941px){.service-filters>div{flex:1}}
+@media(max-width:820px){
+ .service-filters{display:grid;grid-template-columns:minmax(0,1fr)}
+ .service-filters>div[role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .service-filters>div[data-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .service-filters>div[data-columns="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .service-filters button{padding:7px 1px;min-height:44px}
+}
+
+</style></head>
  <body data-page="services"><a href="#main" class="skip">跳至主要内容</a><header><nav class="wrap" aria-label="主导航"><a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#9c87ff" d="M14 10h18a7 7 0 0 1 7 7v11a6 6 0 0 1-5 6v5l-8-5H14a7 7 0 0 1-7-7V17a7 7 0 0 1 7-7Z"/><path fill="#6247e8" d="M9 2h15a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-9L5 34v-7a8 8 0 0 1-4-7V10a8 8 0 0 1 8-8Z"/><path d="M12.5 11c0-5 8-5.2 8-.3 0 3.3-4.1 3-4.1 6" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16.4" cy="21.2" r="1.7" fill="white"/></svg><b>AI Q&amp;A</b></a>
  <div class="links"><a href="../" >成本试算</a><a href="../services/" aria-current="page">服务对比</a><a href="../qa/" >选型问答</a><a href="../tools/" >工具箱</a></div>
  <div class="tools"><a href="../tools/#saved" class="ledger-link" aria-label="我的方案" title="我的方案"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span>我的方案</span></a><button id="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>使用指南</button><button class="iconbtn" id="theme" aria-label="切换深色模式"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11 11.1Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></nav></header>
- <main class="wrap" id="main"><noscript>请启用 JavaScript 使用实时试算、筛选与对比。静态页面显示示例数据。</noscript><div class="lead"><div><h1>服务对比</h1><p>按用途筛选，选择两项服务并排查看计费方式和使用限制。</p></div><svg class="circuit" viewBox="0 0 540 206" aria-hidden="true" fill="none">
- <defs>
-  <path id="pins" d="M-84 90v13M90 -84h13M-77 90v13M90 -77h13M-70 90v13M90 -70h13M-63 90v13M90 -63h13M-56 90v13M90 -56h13M-49 90v13M90 -49h13M-42 90v13M90 -42h13M-35 90v13M90 -35h13M-28 90v13M90 -28h13M-21 90v13M90 -21h13M-14 90v13M90 -14h13M-7 90v13M90 -7h13M0 90v13M90 0h13M7 90v13M90 7h13M14 90v13M90 14h13M21 90v13M90 21h13M28 90v13M90 28h13M35 90v13M90 35h13M42 90v13M90 42h13M49 90v13M90 49h13M56 90v13M90 56h13M63 90v13M90 63h13M70 90v13M90 70h13M77 90v13M90 77h13M84 90v13M90 84h13" stroke-width="3.8" stroke-linecap="round"/>
-  <pattern id="dots" patternUnits="userSpaceOnUse" width="13" height="13"><circle cx="3" cy="3" r="1" fill="#aba2f4" opacity=".52"/></pattern>
-  <radialGradient id="mist"><stop stop-color="#9381ff" stop-opacity=".45"/><stop offset="1" stop-color="#9c8bfa" stop-opacity="0"/></radialGradient>
-  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-  <mask id="edge"><ellipse cx="270" cy="100" rx="273" ry="102" fill="url(#fade)"/></mask>
-  <linearGradient id="metal" x2=".9" y2=".1"><stop stop-color="#b4aeef"/><stop offset=".22" stop-color="#fafaff"/><stop offset=".43" stop-color="#c8c1fc"/><stop offset=".55" stop-color="#ada4f8"/><stop offset=".76" stop-color="#f0ecff"/><stop offset="1" stop-color="#9782ed"/></linearGradient>
-  <linearGradient id="edgeV" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6854de"/><stop offset=".46" stop-color="#8770fd"/><stop offset=".5" stop-color="#c2b4ff"/><stop offset=".53" stop-color="#5331c7"/><stop offset="1" stop-color="#32169a"/></linearGradient>
-  <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8aaff"/><stop offset=".38" stop-color="#9074ff"/><stop offset="1" stop-color="#5030de"/></linearGradient>
-  <linearGradient id="boardV" x2=".9" y2=".9"><stop stop-color="#dad4ff"/><stop offset=".52" stop-color="#aaa0ff"/><stop offset="1" stop-color="#826af4"/></linearGradient>
-  <linearGradient id="glint" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".54" stop-color="#fff" stop-opacity="0"/></linearGradient>
- </defs>
- <g mask="url(#edge)"><rect width="540" height="206" fill="url(#dots)"/><g stroke="#baaffb" stroke-width="1.2"><path d="M187 94h-49l-31 18H39"/><circle cx="39" cy="112" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M211 112h-58l-31 18H71"/><circle cx="71" cy="130" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M215 124h-47l-39 23H86l-28 17H8"/><circle cx="8" cy="164" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M186 82h-73L74 59H19"/><circle cx="19" cy="59" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M201 71h-60L92 42"/><circle cx="92" cy="42" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M222 59h-44l-56-33H79"/><circle cx="79" cy="26" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M313 60h45l39-23h77"/><circle cx="474" cy="37" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M338 71h46l34-20h38l41-24h20"/><circle cx="517" cy="27" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M360 84h61l30-18h47"/><circle cx="498" cy="66" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M355 97h79l41 24h46"/><circle cx="521" cy="121" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M343 110h72l40 24h31"/><circle cx="486" cy="134" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M330 123h56l52 31h73"/><circle cx="511" cy="154" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M270 152l-54 32h-63"/><circle cx="153" cy="184" r="2.7" fill="#eeeaff"/></g><g stroke="#9b89fc" stroke-width="1.2"><path d="M294 140l55 32h46"/><circle cx="395" cy="172" r="2.7" fill="#eeeaff"/></g><g stroke="#baaffb" stroke-width="1.2"><path d="M246 140l-44 26h-64"/><circle cx="138" cy="166" r="2.7" fill="#eeeaff"/></g></g>
- <ellipse cx="270" cy="131" rx="192" ry="74" fill="url(#mist)"/>
- <g transform="translate(270 108) scale(.63)"><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#7c71df" style="translate:0 11px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#6851ca" style="translate:0 9px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#af99ff" style="translate:0 7px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#d8ceff" style="translate:0 5px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#fdfbff" style="translate:0 3px"><use href="#pins"/></g><g transform="matrix(.99 .43 -.99 .43 0 0)" transform-origin="0 0" stroke="#a89af5" style="translate:0 1px"><use href="#pins"/></g></g>
- <g transform="translate(99.9 40.3) scale(.63)">
- <g transform="translate(270 113)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-96" y="-96" width="192" height="192" rx="14" fill="url(#edgeV)" stroke="#5337c7" stroke-width="1"/></g><defs><g id="layer96"><g transform="translate(270 113)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-96" y="-96" width="192" height="192" rx="14" fill="url(#edgeV)" stroke="none" stroke-width="1"/></g></g></defs><use href="#layer96" y="-1"/><use href="#layer96" y="-2"/><use href="#layer96" y="-3"/><use href="#layer96" y="-4"/><use href="#layer96" y="-5"/><use href="#layer96" y="-6"/><use href="#layer96" y="-7"/><use href="#layer96" y="-8"/><use href="#layer96" y="-9"/>
- <g transform="translate(270 103)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-96" y="-96" width="192" height="192" rx="14" fill="url(#metal)" stroke="#f9f8ff" stroke-width="2"/></g>
- <g transform="translate(270 101)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-91" y="-91" width="182" height="182" rx="11" fill="url(#boardV)" stroke="#d6ccff" stroke-width="2"/></g>
- <g transform="translate(270 99)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-84" y="-84" width="168" height="168" rx="10" fill="none" stroke="#ede8ff" stroke-width="1"/></g>
- <g transform="translate(270 98)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-77" y="-77" width="154" height="154" rx="11" fill="url(#edgeV)" stroke="#5940cf" stroke-width="1"/></g><defs><g id="layer77"><g transform="translate(270 98)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-77" y="-77" width="154" height="154" rx="11" fill="url(#edgeV)" stroke="none" stroke-width="1"/></g></g></defs><use href="#layer77" y="-1"/><use href="#layer77" y="-2"/><use href="#layer77" y="-3"/><use href="#layer77" y="-4"/><use href="#layer77" y="-5"/><use href="#layer77" y="-6"/><use href="#layer77" y="-7"/><use href="#layer77" y="-8"/><use href="#layer77" y="-9"/>
- <g transform="translate(270 88)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-77" y="-77" width="154" height="154" rx="11" fill="url(#metal)" stroke="#f1eeff" stroke-width="2"/></g>
- <g transform="translate(270 85)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-73" y="-73" width="146" height="146" rx="10" fill="url(#edgeV)" stroke="#7050e9" stroke-width="1"/></g><defs><g id="layer73"><g transform="translate(270 85)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-73" y="-73" width="146" height="146" rx="10" fill="url(#edgeV)" stroke="none" stroke-width="1"/></g></g></defs><use href="#layer73" y="-1"/><use href="#layer73" y="-2"/><use href="#layer73" y="-3"/><use href="#layer73" y="-4"/><use href="#layer73" y="-5"/><use href="#layer73" y="-6"/><use href="#layer73" y="-7"/><use href="#layer73" y="-8"/><use href="#layer73" y="-9"/><use href="#layer73" y="-10"/><use href="#layer73" y="-11"/><use href="#layer73" y="-12"/><use href="#layer73" y="-13"/><use href="#layer73" y="-14"/><use href="#layer73" y="-15"/><use href="#layer73" y="-16"/><use href="#layer73" y="-17"/><use href="#layer73" y="-18"/><use href="#layer73" y="-19"/><use href="#layer73" y="-20"/><use href="#layer73" y="-21"/>
- <g transform="translate(270 63)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-73" y="-73" width="146" height="146" rx="10" fill="url(#lid)" stroke="#e1dbff" stroke-width="2"/></g>
- <g transform="translate(270 62)"><rect transform="matrix(.99 .43 -.99 .43 0 0)" x="-69" y="-69" width="138" height="138" rx="8" fill="url(#glint)" stroke="#cec4ff" stroke-width="0.9"/></g>
- <g transform="translate(270 62)"><g transform="matrix(.99 .43 -.99 .43 0 0)"><circle cx="-56" cy="-56" r="3.4" fill="#f3f0ff"/>
- <text x="0" y="16" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="800" fill="#fff" font-size="46" letter-spacing="-1.7">GPU</text></g></g>
- </g>
- <g transform="translate(111 90) scale(8)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(411 91) scale(7)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(369 45) scale(4)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(175 144) scale(4)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(212 29) scale(4)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g><g transform="translate(451 140) scale(5)"><path d="M-1 0 0-.5 1 0 0 .5Z" fill="#c6baff"/><path d="M-1 0v1l1 .5v-1Z" fill="#9986fa"/><path d="M1 0v1l-1 .5v-1Z" fill="#7054de"/></g>
- </svg></div>
- <div class="price-jump"><a id="see-prices" data-books="gpu,shop" href="../#prices-gpu">查看方案价格与用量试算 →</a></div><div class="filters"><div role="group" aria-label="服务类型" data-columns="3"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="gpu" aria-pressed="false">算力租用</button><button data-filter="shop" aria-pressed="false">AI 订阅</button></div>
- <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" id="search" placeholder="搜索名称或用途" aria-label="搜索服务或用途"></label></div>
- <div class="notice"><span id="matches" role="status">共 3 项</span>价格与可用地区以服务商页面为准</div>
- <small class="commercial">广告 · 通过推广链接购买，本站可能获得佣金或额度。</small>
- <section class="partners" aria-label="服务列表"><article class="panel partner" data-group="gpu" data-key="smoothcloud">
-   <div class="brandrow"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></span><div><h2>润云智算</h2><small>算力租用 · <span class="tag">按小时租卡</span></small></div></div>
-   <p>适合先试跑一小段训练。把镜像加价和关机后的磁盘费用一起算进去。</p>
-   <div class="facts" hidden><span>短时训练、保留运行环境</span><span>关机后磁盘是否仍收费</span></div>
-   <div class="destination"><a href="https://www.smoothcloud.com.cn/login?promotionalCode=ILOVESMOOTHCLOUD_15354" target="_blank" rel="sponsored nofollow noreferrer">去官网选 GPU<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
-   <button  class="pick" aria-pressed="false" aria-label="对比 润云智算"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>加入对比</button></div></article><article class="panel partner" data-group="shop" data-key="qodercn">
-   <div class="brandrow"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><div><h2>Qoder CN</h2><small>AI 订阅 · <span class="tag">国内版</span></small></div></div>
-   <p>先用实际编程任务试算每月能省下的时间，再按使用人数对比席位费、共享额度和加购费用。</p>
-   <div class="facts" hidden><span>国内版个人编码与团队协作</span><span>每席包含的用量、额外积分和有效期</span></div>
-   <div class="destination"><a href="https://www.aliyun.com/product/lingma?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer">查看产品方案<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
-   <button  class="pick" aria-pressed="false" aria-label="对比 Qoder CN"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>加入对比</button></div></article><article class="panel partner" data-group="shop" data-key="qoder">
-   <div class="brandrow"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><div><h2>Qoder</h2><small>AI 订阅 · <span class="tag">国际版</span></small></div></div>
-   <p>多人协作可先比较 Teams 月付和年付。确认团队所在地区、账号体系、每席额度和续费价格，再决定订阅。</p>
-   <div class="facts" hidden><span>国际版开发协作</span><span>Teams 席位、年付与续费条款</span></div>
-   <div class="destination"><a href="https://www.aliyun.com/product/qoder?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer">查看产品方案<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
-   <button  class="pick" aria-pressed="false" aria-label="对比 Qoder"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>加入对比</button></div></article></section>
+ <main class="wrap" id="main"><noscript>请启用 JavaScript 使用实时试算、筛选与对比。静态页面显示示例数据。</noscript><div class="service-head"><h1>服务对比</h1><p>先看价格和适用条件。选两项并排比较，或带着实际用量去试算。</p>
+  <div class="service-jumps">
+   <button id="compareCoding" data-compare="qodercn qoder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>国内版与国际版怎么选</button>
+   <a href="../#prices-gpu">GPU 租用参考价 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../#prices-shop">AI 订阅参考价 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+  </div></div>
+ <div class="filters service-filters">
+  <div role="group" aria-label="服务类型" data-columns="3"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="gpu" aria-pressed="false">算力租用</button><button data-filter="shop" aria-pressed="false">AI 订阅</button></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" id="search" placeholder="搜服务或用途" maxlength="80" aria-label="搜索服务或用途"></label>
+ </div>
+ <div class="service-status"><label for="useCase">关联工具</label>
+  <select id="useCase" aria-label="关联工具"><option value="all">所有用途</option><option id="use-gpu-fit" value="use-gpu-fit">GPU 选卡与性价比</option><option id="use-local-cloud" value="use-local-cloud">买显卡还是租 GPU</option><option id="use-cloud-api" value="use-cloud-api">API 与租卡成本</option><option id="use-vram" value="use-vram">模型显存估算</option><option id="use-images" value="use-images">AI 生图成本</option><option id="use-video" value="use-video">AI 视频生成预算</option><option id="use-training" value="use-training">LoRA 训练时长</option><option id="use-speech" value="use-speech">音频转写成本</option><option id="use-inference" value="use-inference">推理吞吐与费用</option><option id="use-daily" value="use-daily">按小时还是包天</option><option id="use-storage" value="use-storage">关机留盘费用</option><option id="use-speedup" value="use-speedup">两台 GPU 比价</option><option id="use-subscription" value="use-subscription">订阅回本次数</option><option id="use-coding" value="use-coding">AI 编程助手预算</option><option id="use-team-seats" value="use-team-seats">团队席位与共享额度</option><option id="use-run-budget" value="use-run-budget">GPU 预算反推批次</option></select>
+  <span id="matches" role="status">共 3 项</span><button id="clearMatch" hidden>清除筛选</button>
+ </div>
+ <div class="service-disclaimer"><span>参考价核对于 2026-12-28，价格与库存以结算页为准。</span><small class="commercial">广告 · 通过推广链接购买，本站可能获得佣金或额度。</small></div>
+ <section class="partners" aria-label="服务列表"><article class="panel partner" data-group="gpu" data-key="smoothcloud" data-match="gpu-fit local-cloud cloud-api vram images video training speech inference daily storage speedup run-budget">
+  <div class="brandrow"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></span><div><h2>润云智算</h2><small>算力租用 · <span class="tag">按小时租卡</span></small></div></div>
+  <div class="rate-copy"><b>¥3.60 / 小时</b><span>32 GB 推理卡 · 官网标价</span></div>
+  <div class="criteria">
+    <div><small>适合</small><span class="service-use">短时训练、保留运行环境</span></div>
+    <div><small>核对</small><span class="service-check">关机后磁盘是否仍收费</span></div>
+  </div>
+  <details class="service-caveat"><summary>用量与限制 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <p class="service-limit">帮助页示例为 ¥3.20 / 小时。另核镜像、磁盘和自动释放时间。</p><p class="service-tips">适合先试跑一小段训练。把镜像加价和关机后的磁盘费用一起算进去。</p><a class="service-source" href="https://www.smoothcloud.com.cn/help-doc" target="_blank" rel="noreferrer" aria-label="查看润云智算的计费说明">计费依据 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </details>
+  <div class="service-trial"><a class="check-price" href="../tools/gpu-fit/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>GPU 选卡与性价比<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <div class="destination"><button  class="pick" aria-pressed="false" aria-label="对比 润云智算"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>加入对比</button>
+    <a href="https://www.smoothcloud.com.cn/login?promotionalCode=ILOVESMOOTHCLOUD_15354" target="_blank" rel="sponsored nofollow noreferrer" aria-label="前往润云智算官网">去官网<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+ </article><article class="panel partner" data-group="shop" data-key="qodercn" data-match="subscription coding team-seats">
+  <div class="brandrow"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><div><h2>Qoder CN</h2><small>AI 订阅 · <span class="tag">国内版</span></small></div></div>
+  <div class="rate-copy"><b>¥99 / 席·月</b><span>全家桶团队版 · 1 席起</span></div>
+  <div class="criteria">
+    <div><small>适合</small><span class="service-use">国内版个人编码与团队协作</span></div>
+    <div><small>核对</small><span class="service-check">每席包含的用量、额外积分和有效期</span></div>
+  </div>
+  <details class="service-caveat"><summary>用量与限制 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <p class="service-limit">每席每月 3,000 Credits。标准企业版 ¥149 / 席·月，10 席起，可共享。</p><p class="service-tips">先用实际编程任务试算每月能省下的时间，再按使用人数对比席位费、共享额度和加购费用。</p><a class="service-source" href="https://help.aliyun.com/zh/lingma/billing-description" target="_blank" rel="noreferrer" aria-label="查看Qoder CN的计费说明">计费依据 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </details>
+  <div class="service-trial"><a class="check-price" href="../tools/team-seats/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>团队席位与共享额度<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <div class="destination"><button  class="pick" aria-pressed="false" aria-label="对比 Qoder CN"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>加入对比</button>
+    <a href="https://www.aliyun.com/product/lingma?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer" aria-label="前往Qoder CN官网">去官网<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+ </article><article class="panel partner" data-group="shop" data-key="qoder" data-match="subscription coding team-seats">
+  <div class="brandrow"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><div><h2>Qoder</h2><small>AI 订阅 · <span class="tag">国际版</span></small></div></div>
+  <div class="rate-copy"><b>按地区核价</b><span>国际版 Teams · 席位订阅</span></div>
+  <div class="criteria">
+    <div><small>适合</small><span class="service-use">国际版开发协作</span></div>
+    <div><small>核对</small><span class="service-check">Teams 席位、年付与续费条款</span></div>
+  </div>
+  <details class="service-caveat"><summary>用量与限制 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <p class="service-limit">按团队的购买渠道确认币种、账期和额外用量。国际版与国内版分别核价。</p><p class="service-tips">多人协作可先比较 Teams 月付和年付。确认团队所在地区、账号体系、每席额度和续费价格，再决定订阅。</p><a class="service-source" href="https://docs.qoder.com/account/pricing" target="_blank" rel="noreferrer" aria-label="查看Qoder的计费说明">计费依据 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </details>
+  <div class="service-trial"><a class="check-price" href="../tools/team-seats/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>团队席位与共享额度<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <div class="destination"><button  class="pick" aria-pressed="false" aria-label="对比 Qoder"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>加入对比</button>
+    <a href="https://www.aliyun.com/product/qoder?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer" aria-label="前往Qoder官网">去官网<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+ </article></section>
  <section id="empty" class="panel" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><h2>没有找到匹配的服务</h2><button id="reset">清空搜索和筛选</button></section>
 
- <section class="shelf"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>用自己的用量算一算</h2><a href="../tools/">全部工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="tool-grid"><a class="panel tool-card" data-topic="api" data-tool="tokens" data-terms="tokens 分别算输入和输出 Token 的费用，再按每日请求量估算月账单。 模型 API token API 接口 大模型 账单 费用 价格 按量 价格表 token报价 单价 估算 每月 调用 计费" href="../tools/tokens/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15v-4m1-5h-5a2.5 2.5 0 0 0 0 5h5Z"/></svg></span><div><strong>API 调用账单</strong><p>模型 API 一个月要花多少钱？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="shop" data-tool="subscription" data-terms="subscription 把月费、套餐额度和超额价格放在一起比较，找出订阅更省或同价的完整用量区间。 工具订阅 " href="../tools/subscription/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg></span><div><strong>订阅回本次数</strong><p>AI 工具按次付费还是订阅更划算？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="net" data-tool="traffic" data-terms="traffic 用一天的上传下载量估算整月用量和套餐余量。 云与网络 包月 下载 上传 流量包 GB 网络 预留 套餐 用量 计算" href="../tools/traffic/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg></span><div><strong>月流量预算</strong><p>每月要买多少网络流量？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section>
- <section class="advice"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 10 3 3 5-6"/></svg>付款前先核对</h2><p>第三方 API 和聚合对话有各自的计费与数据处理条款。请勿发送敏感数据、密码、验证码或其他平台的密钥。购买订阅前确认自动续费和退款条件。本站不收款、不代充，也不提供账号交易。</p></section>
+ <section class="shelf"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg>用自己的用量算一算</h2><a href="../tools/">全部工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div class="tool-grid"><a class="panel tool-card" data-topic="shop" data-tool="subscription" data-terms="subscription 把月费、套餐额度和超额价格放在一起比较，找出订阅更省或同价的完整用量区间。 工具订阅 订阅 套餐 费用 月费 用量 回本 按次 包月 价格 次数 积分" href="../tools/subscription/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 16.5h.2m3.8 0h.2m3.8 0h.2"/></svg></span><div><strong>订阅回本次数</strong><p>AI 工具按次付费还是订阅更划算？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="gpu" data-tool="gpu-fit" data-terms="gpu-fit 先按可用显存和任务时限筛选，再按整批费用比较三套报价，计入开机耗时、固定费用和计费取整。 显存与算力 GPU 性价比 排行 选卡 租显卡 性能 预算 显存 显卡 选择 GPU怎么选 服务器 对比 三台 交期 计算 4090 5090 H100 A100" href="../tools/gpu-fit/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7m7 7V4m7 16V8M3 20h18"/></svg></span><div><strong>GPU 选卡与性价比</strong><p>三套 GPU 报价，哪套能按时跑完又最省？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="panel tool-card" data-topic="shop" data-tool="team-seats" data-terms="team-seats 用两组成员的真实用量比较独享与共享额度。算上起购席位、闲置点数、账户余额和整包加购，查看两种方案的当月支出。 工具订阅 编程助手 团队 预算 个人 独享 共享 额度池 费用 最低起购 余额 Credits 价格 套餐 使用 成本 企业 月费 积分 席位 加购 点数 附加包" href="../tools/team-seats/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg></span><div><strong>团队席位与共享额度</strong><p>编程助手按席独享还是团队共享更省？</p></div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section>
+ <section class="advice"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 10 3 3 5-6"/></svg>付款前先核对</h2><p>同样的任务要用相同的配置、周期和币种比较。确认自动续费、退款条件和数据保留规则，避免提交敏感信息或其他平台的密钥。本站不收款、不代充。</p></section>
  <div class="tray" hidden><span id="selection" role="status"></span><button id="clear">清空</button><button class="cta" id="compare"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>开始对比</button></div>
- <dialog id="comparison" aria-labelledby="vs"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="vs">服务对比</h2><div id="pair"></div><small class="commercial">广告 · 通过推广链接购买，本站可能获得佣金或额度。</small></dialog></main>
+ <dialog id="comparison" aria-labelledby="vs"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="vs">服务对比</h2>
+  <div class="compare-options"><label><input type="checkbox" id="differences">只看不同项</label><button id="swap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>交换左右</button></div>
+  <p id="comparison-note"></p><div id="pair"></div><small class="commercial">广告 · 通过推广链接购买，本站可能获得佣金或额度。</small></dialog></main>
  <footer><div class="wrap"><div><b>AI Q&amp;A</b><span>费用试算、服务对比与选型问答</span></div>
  <div><a href="../services/">服务对比</a><a href="../#gpu-detail">算力计算器</a><button id="privacy">隐私与合作说明</button></div></div></footer>
  <dialog id="how" aria-labelledby="howTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="howTitle">使用指南</h2>
@@ -331,29 +422,41 @@ all('dialog').forEach(d=>d.addEventListener('click',e=>{
  if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
 }));
 if(page==='services'&&$('search')){
- const filters=all('[data-filter]'),cards=all('[data-group]'),selected=new Set();
+ const filters=all('[data-filter]'),cards=all('.partners article'),selected=new Set(),use=$('useCase'),query=$('search');
+ const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_·.-]+/g,'');
+ const taskLabels=new Map(all('option[value^="use-"]',use).map(o=>[o.value.slice(4),o.textContent]));
+ const index=new Map(cards.map(c=>[c,clean(c.textContent+' '+c.dataset.match.split(' ').map(id=>taskLabels.get(id)).join(' '))]));
+ const value=(card,selector)=>card.querySelector(selector)?.textContent.trim()||'待核实';
  function filter(){
-  const group=filters.find(b=>b.dataset.filter===location.hash.slice(1))?.dataset.filter||'all';
-  const prices=$('see-prices');
-  if(prices){
-   const books=prices.dataset.books.split(',');
-   prices.hidden=group!=='all'&&!books.includes(group);
-   prices.hash='prices-'+(group==='all'?books[0]:group);
-  }
-  const term=$('search').value.trim().toLowerCase();
-  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===group)));
-  cards.forEach(c=>c.hidden=(group!=='all'&&group!==c.dataset.group)||!all('h2,small,p,.facts',c).some(n=>n.textContent.toLowerCase().includes(term)));
-  const n=cards.filter(c=>!c.hidden).length;
-  $('matches').textContent='共 '+n+' 项';$('empty').hidden=n!==0;
+  const hash=location.hash.slice(1);
+  const group=filters.find(b=>b.dataset.filter===hash)?.dataset.filter||'all';
+  const task=hash.startsWith('use-')&&taskLabels.has(hash.slice(4))?hash.slice(4):'';
+  use.value=task?'use-'+task:'all';
+  const words=query.value.trim().split(/\s+/).map(clean).filter(Boolean);
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.filter)));
+  cards.forEach(c=>{
+   c.hidden=(group!=='all'&&c.dataset.group!==group)||(!!task&&!c.dataset.match.split(' ').includes(task))||
+    words.some(w=>!index.get(c).includes(w));
+  });
+  const count=cards.filter(c=>!c.hidden).length;
+  $('matches').textContent='共 '+count+' 项';
+  $('empty').hidden=count!==0;
+  $('clearMatch').hidden=!words.length&&!task&&group==='all';
  }
- filters.forEach(b=>b.onclick=()=>{location.hash=b.dataset.filter;filter()});
- $('search').oninput=filter;
- $('reset').onclick=()=>{$('search').value='';location.hash='all';filter();$('search').focus()};
- window.addEventListener('hashchange',filter);filter();
- const value=(card,selector)=>card.querySelector(selector).textContent;
+ function setFilter(value){
+  const next='#'+value;
+  if(location.hash!==next)location.hash=next;
+  filter();
+ }
+ filters.forEach(b=>b.onclick=()=>setFilter(b.dataset.filter));
+ use.onchange=()=>setFilter(use.value);
+ query.oninput=filter;
+ $('reset').onclick=$('clearMatch').onclick=()=>{query.value='';setFilter('all');query.focus()};
+ window.addEventListener('hashchange',filter);
+ filter();
  function refresh(){
   one('.tray').hidden=!selected.size;
-  $('selection').textContent=[...selected].map(c=>value(c,'h2')).join(' 与 ')+(selected.size===1?' · 再选一家':'');
+  $('selection').textContent=[...selected].map(c=>value(c,'h2')).join(' 与 ')+(selected.size===1?' · 再选一项':'');
   $('compare').disabled=selected.size!==2;
   cards.forEach(c=>{
    const button=c.querySelector('.pick'),on=selected.has(c);
@@ -365,24 +468,45 @@ if(page==='services'&&$('search')){
  for(const c of cards)c.querySelector('.pick').onclick=()=>{
   if(selected.has(c))selected.delete(c);
   else if(selected.size<2)selected.add(c);
-  else return show('已选两家，请先移除一家或清空选择。');
+  else return show('已选两项，请先移除一项或清空选择。');
   refresh();
  };
- $('clear').onclick=()=>{selected.clear();refresh()};
- $('compare').onclick=()=>{
-  const pair=$('pair');pair.replaceChildren();
-  for(const [label,selector] of [['','h2'],['计费与服务','.tag'],['适合用途','.facts span:first-child'],['重点核对','.facts span:last-child'],['选购提示','p'],['前往服务商','a']]){
+ $('clear').onclick=()=>{const first=[...selected].find(c=>!c.hidden);selected.clear();refresh();(first?.querySelector('.pick')||query).focus()};
+ let comparison=[];
+ function draw(){
+  const pair=$('pair'),[a,b]=comparison;
+  const unlike=a.dataset.group!==b.dataset.group;
+  const note=$('comparison-note');
+  note.textContent=unlike?'两项服务用途不同，不能直接比较单价。请先核对它们能否完成同一项任务。':'用同一人数、用量和续费周期核算总价，未注明的价格请向服务商确认。';
+  pair.replaceChildren();
+  for(const [label,selector] of [
+   ['','h2'],['参考价','.rate-copy b'],['计费条件','.rate-copy span'],['适合用途','.service-use'],
+   ['用量与限制','.service-limit'],['重点核对','.service-check'],['选择建议','.service-tips'],
+   ['先算费用','.check-price'],['计费依据','.service-source'],['前往服务商','.destination a']
+  ]){
+   const els=comparison.map(card=>card.querySelector(selector));
+   const link=els.some(el=>el?.tagName==='A');
+   if(els.every(e=>!e))continue;
+   if(label&&$('differences').checked&&value(a,selector)===value(b,selector)&&(!link||els[0]?.href===els[1]?.href))continue;
    if(label){const h=document.createElement('h3');h.textContent=label;pair.append(h)}
    const row=document.createElement('div');
-   for(const card of selected){
+   for(const el of els){
     const cell=document.createElement('div');
-    if(selector==='a'){
-     cell.append(card.querySelector('a').cloneNode(true));
-    }else cell.textContent=value(card,selector);
+    if(el?.tagName==='A')cell.append(el.cloneNode(true));
+    else cell.textContent=el?.textContent||'待核实';
     row.append(cell);
    }
    pair.append(row);
   }
-  $('comparison').showModal();tick('compare');
- };
+ }
+ function openPair(list){
+  if(list.length!==2||list.some(c=>!c))return;
+  comparison=list;
+  $('differences').checked=false;
+  draw();$('comparison').showModal();$('comparison').scrollTop=0;tick('compare');
+ }
+ $('swap').onclick=()=>{comparison.reverse();draw()};
+ $('differences').onchange=draw;
+ $('compare').onclick=()=>openPair([...selected]);
+ if($('compareCoding'))$('compareCoding').onclick=()=>openPair($('compareCoding').dataset.compare.split(' ').map(id=>cards.find(c=>c.dataset.key===id)));
 }</script></body></html>

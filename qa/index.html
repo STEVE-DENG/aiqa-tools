@@ -262,8 +262,13 @@ dialog{max-height:min(88dvh,850px);overflow:auto}
  </svg></div>
  <div class="filters"><div role="group" aria-label="问答分类" data-columns="6"><button data-topic-filter="all" aria-pressed="true">全部</button><button data-topic-filter="gpu" aria-pressed="false">显存与算力</button><button data-topic-filter="api" aria-pressed="false">模型 API</button><button data-topic-filter="creative" aria-pressed="false">图像影音</button><button data-topic-filter="shop" aria-pressed="false">工具订阅</button><button data-topic-filter="net" aria-pressed="false">云与网络</button></div>
  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2 5.5 5 5"/></svg><input type="search" id="toolSearch" maxlength="100" aria-keyshortcuts="/" placeholder="试试缓存、关机、续费" aria-label="搜索问答"></label></div>
- <div class="notice"><span id="found" role="status">共 14 篇问答</span><button id="acrossTopics" hidden></button><a href="../feed.xml">RSS 订阅</a></div>
- <div class="qa-list question-library"><a class="question-row" data-topic="gpu" data-terms="上下文与并发 上下文拉长，显存会怎么变？ 显存与算力 模型显存估算" href="../qa/context-length/">
+ <div class="notice"><span id="found" role="status">共 19 篇问答</span><button id="acrossTopics" hidden></button><a href="../feed.xml">RSS 订阅</a></div>
+ <div class="qa-list question-library"><a class="question-row" data-topic="api" data-terms="翻译免费额度 60 万字符翻两种语言，够用 100 万额度吗？ 模型 API 翻译费用与免费额度" href="../qa/translation-free/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg></span><div><strong>翻译 300 篇网页，每月 100 万字符免费额度够用吗？</strong><p>每篇 2000 字符，翻一个语种用 60 万字符，翻两个语种就用 120 万。若额度共享，超过的 20 万按每百万 50 元计，需要付 10 元。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="shop" data-terms="团队席位 大家总用量没超，为什么还要买加油包？ 工具订阅 团队席位与共享额度" href="../qa/team-balance/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg></span><div><strong>10 人编程团队，选独享额度还是共享积分？</strong><p>看每个人怎么用。8 人每人用 800 点，另 2 人各用 8000 点时，独享方案省 100 元。若后两人各用 12000 点，共享方案反而省 140 元。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="creative" data-terms="成片与加购 12 条成片，点数用完要补多少钱？ 图像影音 成品率与积分预算" href="../qa/keeper-cost/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3ZM3 16l5-5 5 5 3-3 5 5M14 9a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0Z"/></svg></span><div><strong>生成 20 版留 5 版，做 12 条成片还得买多少积分？</strong><p>按同样的采用率，12 条成片预计要生成 48 版。每版 50 点，余额 600 点，还差 1800 点。每包 1000 点卖 80 元，需要再付 160 元。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="creative" data-terms="短录音进位 录音只有 13 分半，为什么收了 31 分钟？ 图像影音 语音转写 API 费用" href="../qa/short-audio/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg></span><div><strong>转写 100 条短录音，为什么按总分钟算会少一半？</strong><p>若每次请求最少计 15 秒，100 条各 4.5 秒的录音会按 1500 秒收费。再加两条 3 分钟长录音，实际 13.5 分钟会计成 31 分钟。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="creative" data-terms="配音计量 配音稿为什么会有三个不同的字数？ 图像影音 AI 配音字数与费用" href="../qa/voice-units/">
+    <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg></span><div><strong>同一段 AI 配音稿，10 个字符为何要按 24 字节算？</strong><p>用「AI 配音，今天见！」举例，不计两侧引号，中间保留一个空格。它有 10 个码点、5 个汉字。汉字双计是 15 个单位，按 UTF-8 编码占 24 字节。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="上下文与并发 上下文拉长，显存会怎么变？ 显存与算力 模型显存估算" href="../qa/context-length/">
     <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><strong>16 GB 显卡装得下 8B，为什么开长对话还会爆显存？</strong><p>权重只占显存的一部分。以 8.2B 参数、8 位权重为例，单路从 8K 换到 32K，KV 缓存就多用 3.375 GiB。并发两路时还会继续增加。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="gpu" data-terms="实测性能 高时价的卡，何时更便宜？ 显存与算力 两台 GPU 比价" href="../qa/gpu-price-speed/">
     <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7m7 7V4m7 16V8M3 20h18"/></svg></span><div><strong>两张 GPU 时价差一倍，怎么比出真正便宜的那张？</strong><p>同一批任务，B 的时价是 A 两倍，只有实际收费时长低于 A 的一半才更省。先检查显存和输出质量，再比较总价。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="api" data-terms="缓存账单 命中缓存了，为什么还要付费？ 模型 API Token 明细复算" href="../qa/api-cache/">
     <span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15v-4m1-5h-5a2.5 2.5 0 0 0 0 5h5Z"/></svg></span><div><strong>API 账单里的缓存命中、写入和推理 Token 怎么算？</strong><p>先看计数是总量还是已拆开的分项。把缓存读取、两类写入和普通输入拆成互不重叠的几份。思考 Token 若已包含在输出总量，也只算一次。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="question-row" data-topic="api" data-terms="推理部署 租一张卡能替代多少 API 用量？ 模型 API API 与租卡成本" href="../qa/api-or-gpu/">
@@ -325,50 +330,80 @@ all('dialog').forEach(d=>d.addEventListener('click',e=>{
  const r=d.getBoundingClientRect();
  if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
 }));
-// Shared matching for the home page and tool library. Searches stay on this page.
+// Search only the visible catalogue. The query and the index never leave this page.
 function queryParts(raw){
  const clean=raw.normalize('NFKC').toLowerCase().replace(/[\u200b-\u200f]/g,'').trim().slice(0,100);
  if(!clean)return [];
- const split=clean.replace(/(缓存命中率|缓存命中|命中率)/g,' 缓存 命中 ').replace(/(怎么选|如何选|选择|选购)/g,' 选卡 ').replace(/(多大|能跑|跑得动|能装下|够用|跑多大)/g,' 显存 ').replace(/(百万|一千|千)\s*(tokens?)/g,' $2 单价 ').replace(/按量计费/g,' 按量 费用 ').replace(/([a-z0-9])([\u3400-\u9fff])/g,'$1 $2')
+ const picking=/(?:gpu|卡|显存|硬件)/.test(clean)?' 选卡 ':' ';
+ const split=clean.replace(/(缓存命中率|缓存命中|命中率)/g,' 缓存 命中 ')
+  .replace(/(?:怎么选|如何选|选择|选购)/g,picking)
+  .replace(/(?:装得下|跑得动|能跑|能装下|多大|够用|爆显存)/g,' 显存 ')
+  .replace(/(?:每?百万|一千|千)\s*(tokens?)/g,' $1 单价 ')
+  .replace(/(?:[0-9.]+\s*(?:元|块钱|块))?能租(?:几小时|多久|多长时间)/g,' 租卡 预算 时长 ')
+  .replace(/(?:按量计费)/g,' 按量 费用 ')
+  .replace(/(\d+)\s?k(?=\s*(?:上下文|长文本|context|token))/g,' 上下文 ')
+  .replace(/([a-z0-9])([\u3400-\u9fff])/g,'$1 $2')
   .replace(/([\u3400-\u9fff])([a-z0-9])/g,'$1 $2')
-  .replace(/(?:帮我|我想|请问|可以|需要|怎么算|有多少|是多少|多少钱|能不能|要多少|该如何|怎么|怎样|多少|如何|能否|划算吗|吗|的)/g,' ')
-  .replace(/(?:显存|计费|价格|单价|时长|开销|花费|费用|成本|缓存|模型|比较|对比|比价|本地|租卡|每月|订阅|推理|部署|上下文|预算|账单|训练|吞吐|批量|编程|存储|流量|生成|视频|出图|图片|语音|回本|占用)/g,' $& ');
- return [...new Set(split.split(/[\s,;，。?？！!、+/|]+/).map(s=>s.replace(/[_-]/g,'')).filter(s=>s&&!['用','大','算','在','和','与','一','看','不','个','要','了','中','单','一个','可','及','多','选','选用','租个'].includes(s)))].slice(0,12);
+  .replace(/(?:算一下|看一下|帮我|我想|我的|请问|可以|需要|怎么算|如何计算|有多少|是多少|多少钱|能不能|要多少|该如何|怎么|怎样|多少|如何|能否|划算吗|吗|为什么|为何|是不是|会不会|的)/g,' ')
+  .replace(/(?:显存|计费|价格|单价|时长|开销|花费|费用|成本|缓存|模型|比较|对比|比价|本地|租卡|每月|订阅|推理|部署|上下文|预算|账单|训练|吞吐|批量|编程|存储|流量|生成|视频|出图|图片|语音|回本|占用|共享|积分|点数|团队|席位|带宽|换算|月费|租用|字幕|定价|套餐|重试|转写|录音|配音|语速|超额|过期|多轮|聊天|对话|调用|翻译|语种|语言|文档|免费|额度|字数|字符|字节|声道|转文字|文字|废片|成片率|命中)/g,' $& ');
+ const stop=new Set(['用','大','算','在','和','与','一','看','不','个','要','了','中','单','一个','可','及','多','选','选用','租个','会','有','查','到底','还是','一下','整体','工具','软件','值不值','值得','值','什么','更','啊','适合']);
+ const parts=[...new Set(split.split(/[\s,;，。?？！!、+/|]+/).map(s=>s.replace(/[_-]/g,'')).filter(s=>s&&!stop.has(s)))].slice(0,12);
+ return parts.filter(s=>parts.length===1||s!=='ai');
 }
+const wordSets=[
+ ['费用','花费','开销','成本','价格','计费','单价','报价','价钱','月费','定价','多少钱','付费'],
+ ['租赁','租用','租卡'],['对比','比较','比价'],['内存','显存','vram'],['图像','图片','生图','绘画','出图','画图'],
+ ['令牌','token','tokens'],['上下文','context'],['缓存','cache'],['积分','点数','credits','额度'],['硬盘','磁盘','ssd'],
+ ['显卡','gpu'],['语音','音频'],['工时','时间'],['api','接口'],['账单','明细'],['带宽','网速']
+];
 function rankedLinks(items,value){
  const terms=queryParts(value);
  if(!terms.length)return value.trim()?[]:items;
- const synonyms={
-  费:'费用',开销:'费用',花费:'费用',价格:'报价',单价:'报价',计费:'费用',账单:'账单',
-  '租赁':'租卡','云':'云端','租':'租卡','对比':'比较','比价':'比较','比较':'比较',
-  内存:'显存',vram:'显存',显卡:'gpu',图像:'图片',生图:'图片',绘画:'图片',出图:'图片',
-  令牌:'token',tokens:'token',上下文:'上下文','context':'上下文','cache':'缓存',付费:'费用'
- };
  const normalize=x=>x.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'');
  const whole=normalize(value);
+ const learn=/问答|为什么|为何|原因|怎么回事|区别|解释/.test(value);
  const ranked=[];
+ const matchWord=(text,word)=>{
+  if(!/^[a-z]+$/.test(word))return text.includes(word);
+  // Avoid joining two adjacent, unrelated Latin abbreviations into a query match.
+  return new RegExp('(^|[^a-z])'+word+'([^a-z]|$)').test(text);
+ };
  items.forEach((item,order)=>{
   const primary=normalize(item.querySelector('strong')?.textContent||'');
   const secondary=normalize(item.textContent);
-  const tags=normalize(item.dataset.terms||'');
-  const exact=primary===whole?120:primary.includes(whole)?65:secondary.includes(whole)?35:0;
+  const tags=(item.dataset.terms||'').normalize('NFKC').toLowerCase().replaceAll('图像影音','影音');
+  const id=item.dataset.id||item.dataset.tool||'';
+  const article=id.startsWith('question-');
+  const exact=primary===whole?100:primary.includes(whole)?42:secondary.includes(whole)?(article?12:24):0;
   let matches=0,score=exact;
+  let meaningful=false;
   for(const term of terms){
-   const choices=[term];
-   if(Object.hasOwn(synonyms,term))choices.push(synonyms[term]);
-   if(/^\d+g(b|ib)?$/.test(term))choices.push('显存');
-   if(/^\d+(?:\.\d+)?b$/.test(term))choices.push('显存');
+   const choices=[term,...(wordSets.find(set=>set.includes(term))||[])];
+   if(/^\d+g(b|ib)?$|^\d+(?:\.\d+)?b$/.test(term))choices.push('显存');
    if(/^[0-9]+(bit|bits)$/.test(term))choices.push('量化');
-   const points=Math.max(...choices.map(s=>primary.includes(s)?18:secondary.includes(s)?11:tags.includes(s)?5:0));
-   if(points)matches++;
-   score+=points;
+   const points=Math.max(...choices.map(s=>matchWord(primary,s)?18:matchWord(secondary,s)?11:matchWord(tags,s)?5:0));
+   if(points){
+    matches++;
+    if(!wordSets[0].includes(term))meaningful=true;
+    score+=points+(primary.includes(term)?5:secondary.includes(term)?3:tags.includes(term)?1:0);
+   }
   }
-  if(item.dataset.id?.startsWith('question-')&&!/问答|为什么|为何|怎么回事|原因/.test(value))score-=12;
-  if(matches)ranked.push({item,matches,score,order});
+  if(article)score+=learn?22:-20;
+  if(id==='images'&&/图片|生图|出图|绘画|图像/.test(whole)&&!/存储|流量|带宽|cdn|空间/.test(whole))score+=18;
+  if(id==='api-compare'&&/缓存命中|命中率|api比价|缓存折扣/.test(whole)&&!/cdn|流量|显存|前缀/.test(whole))score+=21;
+  if(id==='tokens'&&/tokens?|令牌/.test(whole)&&!/缓存|账单|对比|比较|比价|推理/.test(whole))score+=18;
+  if(id==='translation'&&/翻译|translate|双语|多语种/.test(whole))score+=28;
+  if(id==='voice-meter'&&/配音|tts|字节|文字转语音/.test(whole))score+=25;
+  if(id==='speech-api'&&/转文字|asr|stt|录音|转写/.test(whole)&&!/gpu|租卡/.test(whole))score+=16;
+  if(id==='take-budget'&&/废片|成片率|采用率|积分|点数/.test(whole)&&!/订阅|团队|共享|席位/.test(whole))score+=25;
+  if(id==='team-seats'&&/团队|共享|席位/.test(whole))score+=24;
+  if(id==='vram'&&/显存|上下文|kv|context/.test(whole))score+=12;
+  if(id==='budget'&&/租|余额|时长/.test(whole)&&/多久|几小时|时长|反推/.test(whole))score+=30;
+  if(matches&&(meaningful||terms.every(t=>wordSets[0].includes(t))))ranked.push({item,matches,score,order});
  });
  const best=ranked.reduce((n,i)=>Math.max(n,i.matches),0);
  const enough=terms.length<3?terms.length:Math.ceil(terms.length*.6);
- return ranked.filter(r=>r.matches===best&&(r.matches>=enough||r.score>=35))
+ return ranked.filter(r=>r.matches===best&&(r.matches>=enough||r.score>=28||terms.length===2&&r.score>=18))
   .sort((a,b)=>b.score-a.score||a.order-b.order).map(r=>r.item);
 }
 function searchShortcut(input){
