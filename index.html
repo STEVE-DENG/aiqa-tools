@@ -1,0 +1,645 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 成本计算器与租卡问答 | AI Q&amp;A</title><meta property="og:site_name" content="AI Q&amp;A"><meta property="og:title" content="AI 成本计算器与租卡问答 | AI Q&amp;A"><meta property="og:description" content="查看服务报价，估算 GPU 租金、编程助手月费、API 费用与流量需求。按用量估算总成本，收藏备选方案。"><meta name="description" content="查看服务报价，估算 GPU 租金、编程助手月费、API 费用与流量需求。按用量估算总成本，收藏备选方案。"><link rel="alternate" type="application/rss+xml" title="AI Q&amp;A 工具箱" href="./feed.xml"><meta property="og:url" content="https://steve-deng.github.io/aiqa-tools/"><link rel="canonical" href="https://steve-deng.github.io/aiqa-tools/"><link rel="icon" href="./icon.svg"><script>try{if(localStorage.getItem('aiqa-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script><style>*{box-sizing:border-box}
+:root{--bg:#f6f7fc;--surface:white;--ink:#191b34;--fg:#434761;--muted:#686e87;--sub:#858aa1;--line:#e4e6f0;--light:#f6f7fb;--accent:#6144df;--soft:#f0edff;--focus:#8468ff;--red:#bc3243;--teal:#19b9a0;--gold:#ffae51;--purple:#7154ee;--shadow:0 4px 14px #29256906,0 1px 3px #29256904;--tint:#f6f4ff;--font:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#121322;--surface:#1d1f32;--ink:#f5f4ff;--fg:#d5d6e8;--muted:#b2b5ce;--sub:#a1a6c4;--line:#373950;--light:#26283d;--accent:#b3a0ff;--soft:#373157;--tint:#282640;--red:#ff919d;--focus:#c2b6ff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,91%);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,3.45vw,46px);font-weight:750;letter-spacing:-.042em;line-height:1.26}h2{font-size:20px;line-height:1.45;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;font-weight:680}h2 svg,.symbol{color:var(--accent)}p,small{color:var(--muted)}small{font-size:13px}svg{flex-shrink:0}
+a{text-decoration:none;color:var(--accent)}button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0}button:disabled{cursor:default;opacity:.52}a,button,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}button,a{transition:border-color .15s}button:hover:not(:disabled),a:hover{color:var(--accent)}[hidden]{display:none!important}
+.skip{position:fixed;left:10px;top:-100px;padding:12px;background:var(--surface);z-index:8}.skip:focus{top:10px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+nav,.brand,.tools,.links,.lead,.heading,.scenarios,.input,.label,.part,.bill,.limit,.reverse,.footnote,.notice,.filters,.destination,.brandrow,.search,.related,.tray,.cta,footer .wrap,footer .wrap>div{display:flex;align-items:center}
+nav,.heading,.lead,.bill,.limit,.notice,.filters,.destination,.related,footer .wrap{justify-content:space-between}
+nav{height:72px}.brand{font-weight:700;font-size:19px;color:var(--ink);white-space:nowrap;gap:7px}.brand b{font-size:26px;letter-spacing:-.035em;word-spacing:.07em;font-weight:760}.brand svg{margin-right:1px}
+.links{height:100%;gap:40px}.links a{display:grid;place-items:center;position:relative;height:100%;color:var(--fg);font-weight:540}.links a:hover,.links [aria-current]{color:var(--accent)}.links [aria-current]{font-weight:650}.links [aria-current]:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:3px;border-radius:8px;background:var(--accent)}
+.tools{gap:19px;color:var(--fg);font-size:14px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:11px}.iconbtn:hover{background:var(--soft)}
+#theme svg:last-child,[data-theme=dark] #theme svg:first-child{display:none}[data-theme=dark] #theme svg:last-child{display:block}
+.lead{height:202px;position:relative}.lead>div{position:relative;z-index:1}.lead p{font-size:16px;margin-top:12px;color:var(--muted)}.circuit{width:49%;position:absolute;right:-1%;pointer-events:none;max-height:217px;overflow:visible}
+.grid{display:grid;grid-template-columns:minmax(0,1.39fr) minmax(0,1fr);gap:24px}
+.panel,.qa-list a{background:var(--surface);border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.config,.result{padding:26px 30px 24px;display:flex;flex-direction:column}
+.quiet,#guide{color:var(--muted);font-size:14px;min-height:30px}.quiet:hover,#guide:hover{color:var(--accent)}
+.scenarios{gap:10px;margin:21px 0 22px}
+.scenarios button{background:var(--light);color:var(--fg);height:44px;flex:1;border-radius:10px;border:1px solid transparent;font-size:14px;font-weight:560}
+.scenarios button:hover,.pick:hover{border-color:var(--focus)}.scenarios [aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--focus);font-weight:650}
+.fields,.qa-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px}
+.field,.reverse>div,.amount{min-width:0}.field{position:relative}
+.label,label,.reverse>div>span{font-size:14px;font-weight:530;color:var(--fg)}
+.hint{color:var(--sub);width:24px;height:23px}
+.tooltip{position:fixed;margin:0;inset:auto;width:min(255px,85vw);padding:13px 16px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 30px #15123920;font-size:14px;line-height:1.7}
+.input,.search{border:1px solid #dcdfea;border-radius:10px;background:var(--surface);padding:0 14px;gap:6px;height:47px;margin-top:7px;transition:box-shadow .15s,border-color .15s}
+[data-theme=dark] .input,[data-theme=dark] .search{border-color:#444761}
+.input:focus-within,.search:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--soft)}
+.input:has(:invalid){border-color:var(--red)}input{padding:0;outline:none!important;width:100%;min-width:0;border:none;background:transparent;color:var(--ink);font-size:18px;font-weight:550;appearance:textfield;height:100%}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+.input span{flex:none;font-size:13px;white-space:nowrap;color:var(--muted)}
+.footnote{font-size:13px;gap:8px;margin-top:auto;padding-top:21px;color:var(--muted)}.warn{color:var(--red)!important}
+.result{background:linear-gradient(163deg,var(--tint) 0%,var(--surface) 55%);border-color:color-mix(in srgb,var(--accent) 17%,var(--surface))}
+
+.bill{padding:16px 0 19px;gap:10px}.amount p{font-size:14px;margin-bottom:5px}
+#sum{font-size:clamp(44px,4vw,56px);font-weight:700;line-height:1.13;letter-spacing:-.045em;overflow-wrap:anywhere;display:block;color:var(--accent)}
+#sum::first-letter{font-size:.66em;margin-right:4px;font-weight:550}
+#sum.long{font-size:clamp(25px,2.6vw,38px)}
+.ring{--parts:var(--purple) 0 84.5%,var(--teal) 84.5% 91.1%,var(--gold) 91.1% 100%;display:grid;place-items:center;width:108px;aspect-ratio:1;flex:none;border-radius:50%;background:conic-gradient(from 0deg,var(--parts));margin-right:7px}
+.ring>div{width:72%;aspect-ratio:1;display:grid;place-items:center;color:var(--accent);border-radius:50%;background:var(--surface)}
+.breakdown{border-top:1px solid var(--line);padding:11px 0}
+.part{gap:9px;min-height:35px;font-size:14px;color:var(--fg)}.part i{width:10px;height:10px;border-radius:3px}
+.c0{background:var(--purple)}.c1{background:var(--teal)}.c2{background:var(--gold)}
+.part small{font-size:13px}.part strong{margin-left:auto;font-size:16px;letter-spacing:-.015em;color:var(--ink);font-weight:600;overflow-wrap:anywhere;text-align:right}
+.storage-note{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;font-size:13px;background:var(--light);border-radius:9px;padding:9px 12px;margin-bottom:17px}
+
+.cta,.back{background:#6247e8;color:white;font-weight:600;justify-content:center;border-radius:11px;gap:9px;min-height:48px;padding:10px 17px;margin-top:auto;font-size:16px}
+.cta:hover:not(:disabled),.back:hover{background:#5134d6;color:white}.disc{display:block;margin-top:10px;line-height:1.55;font-size:12px}.disc{text-align:center}
+
+.peek{display:none}
+.limit{margin-top:22px;padding:23px 30px;gap:20px}.limit p{margin-top:7px;font-size:14px}
+.reverse{gap:clamp(24px,3vw,54px);min-width:48%;display:grid;grid-template-columns:minmax(125px,1fr) 24px minmax(175px,1.12fr)}.reverse>svg{color:var(--sub);margin-top:27px}
+.reverse output{display:flex;align-items:center;font-size:23px;line-height:1.3;letter-spacing:-.015em;color:var(--accent);font-weight:680;margin-top:7px;min-height:47px}
+
+.answers{margin:40px 0 25px}.heading a,.destination a,.source a,.back{display:inline-flex;align-items:center;gap:5px;font-weight:550}
+
+.qa-list{margin-top:17px;gap:15px 22px}.qa-list a{display:flex;gap:16px;align-items:center;padding:22px;border-radius:16px;color:var(--ink)}
+.qa-list strong{font-size:16px;font-weight:620}.qa-list p{font-size:13px;margin-top:5px}.qa-list a>svg{margin-left:auto;color:var(--muted)}.qa-list a:hover{border-color:var(--focus);color:var(--accent)}
+
+.symbol{width:42px;height:42px;background:var(--soft);border-radius:12px;flex:none;display:grid;place-items:center}
+details{border-top:1px solid var(--line);color:var(--fg);padding:18px 0}summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:570}summary::-webkit-details-marker{display:none}summary svg{transform:rotate(90deg)}[open] summary svg{transform:rotate(-90deg)}
+details p,dialog p{margin-top:10px;line-height:1.85}
+footer{margin-top:34px;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:26px 0}footer .wrap>div{gap:22px}footer a,footer button{color:var(--muted)}footer b{color:var(--fg);font-size:15px}
+dialog{position:fixed;width:min(530px,92%);max-height:86dvh;overflow:auto;background:var(--surface);color:var(--ink);border:none;padding:32px;border-radius:20px;box-shadow:0 20px 80px #120e3d27}
+dialog::backdrop{background:#10122a66;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:18px;top:18px}.close:hover{background:var(--soft)}dialog h3{font-size:16px;margin-top:20px}dialog details{margin-top:22px;padding-bottom:0}textarea{width:100%;padding:12px;margin-top:12px;border-radius:8px}
+.toast,.tray{position:fixed;z-index:4;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-shadow:0 6px 28px #12142f26;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.toast{background:var(--ink);color:var(--surface);padding:12px 20px;width:max-content;max-width:90%}
+
+
+
+@media(max-width:1060px){
+ .wrap{width:93%}.grid{grid-template-columns:1.2fr 1fr;gap:18px}.config,.result,.limit{padding:22px}.fields{gap:15px}.input{padding:0 10px}
+ .lead{height:180px}.lead p{font-size:15px}.ring{width:96px}.partner{padding:19px 18px}.reverse{gap:24px}.reading{grid-template-columns:minmax(0,1fr) 293px;gap:18px}.reading article{padding:30px}
+}
+@media(max-width:940px){.partners{grid-template-columns:1fr 1fr}.filters button{padding:8px 12px}.scenarios{gap:6px}.scenarios button{font-size:13px;gap:4px}.links{gap:24px}.ring{width:84px}.input span{font-size:12px}.config,.result,.limit{padding:19px}.input{gap:3px}.fields{gap:14px}.reverse output{font-size:20px}.tools{gap:12px}.brand b{font-size:23px}.brand{font-size:17px}.qa-list a{padding:17px}.lead p{max-width:420px}}
+@media(max-width:820px){
+ .wrap{width:min(680px,92%)}.grid,.qa-list,.reading{grid-template-columns:1fr}.config,.result,.limit{padding:23px 25px}.lead{height:160px}.lead p{font-size:14px;max-width:340px;line-height:1.7;margin-top:7px}.circuit{width:48%;right:-2%}
+ .scenarios button{font-size:14px;gap:6px}.fields{gap:16px}.ring{width:98px}.limit,.filters,footer .wrap{flex-direction:column;align-items:stretch;gap:14px}.reverse{grid-template-columns:1fr 20px 1fr}.tools{font-size:13px}.links{gap:19px;font-size:14px}.brand svg{width:29px}.brand{gap:4px}
+ .search{width:100%}.search input{font-size:16px}.reading{margin:20px 0}.related{padding:14px 0}.filters>div{justify-content:space-between}.filters button{flex:auto}
+ .peek{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px;padding:10px 12px;font-size:13px;background:var(--tint);border-radius:10px;color:var(--ink);gap:4px}.peek b{font-size:20px;color:var(--accent);margin-left:6px;overflow-wrap:anywhere}.peek>span:last-child{display:flex;align-items:center;color:var(--accent);white-space:nowrap}
+}
+@media(max-width:680px){
+ nav{height:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:56px 42px}.links{grid-column:1/-1;grid-row:2;gap:0;justify-content:space-around}.links a{padding:0 9px}.links [aria-current]:after{left:9px;right:9px}.tools{gap:16px}.iconbtn{width:32px;height:32px;border-radius:9px}
+ .lead{height:148px}.lead h1{font-size:29px}.lead p{max-width:58vw;font-size:13px}.circuit{width:46%;right:-3%}.partners{grid-template-columns:1fr;gap:13px}.partner{min-height:0}.tray{font-size:13px;padding:10px 12px;gap:10px}.tray .cta{padding:8px 10px}.filters>div{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}.filters button{padding:9px 4px;font-size:13px;white-space:nowrap}
+ .reading article{padding:22px}.reading p{font-size:15px}h2{font-size:18px}.config,.result,.limit,aside .panel{padding:19px 17px}.panel{border-radius:17px}.grid{gap:15px}
+ .field input{font-size:16px}.scenarios{margin:15px 0 17px}.scenarios button{font-size:13px;gap:4px;height:42px}
+ .label,label,.reverse>div>span{font-size:13px}.input{height:44px;padding:0 9px;margin-top:5px}.input span{font-size:11px}
+ .fields{gap:14px 12px}.footnote{font-size:12px;gap:6px;padding-top:17px}.bill{padding:12px 0 16px}.ring{width:88px}.part{min-height:34px}
+ .limit{margin-top:15px}.limit p{font-size:13px}.reverse{gap:10px}.reverse output{font-size:18px;min-height:44px;margin-top:5px}.heading a{font-size:13px}.answers{margin-top:28px}.qa-list{gap:12px}.qa-list a{padding:15px 14px;gap:10px}.qa-list .symbol{display:none}.qa-list strong{font-size:15px}.qa-list p{font-size:12px}
+ footer{margin-top:12px}footer .wrap>div{gap:15px;flex-wrap:wrap;font-size:12px}dialog{padding:24px 19px}dialog h2{padding-right:32px}.notice{font-size:12px}
+}
+@media(max-width:490px){.lead{height:136px}.lead h1{font-size:clamp(23px,6.6vw,30px)}.lead p{max-width:54vw;text-wrap:pretty}.circuit{width:54%;right:-6.7%;clip-path:inset(0 10% 0 14%)}.lead{overflow:clip;margin-inline:-4vw;padding-inline:4vw}.input span{white-space:nowrap;flex:none}.fields input{letter-spacing:-.35px}.field:last-child .input span{font-size:10.5px}.limit p{margin-top:3px}.hint{width:21px}.disc{font-size:12px}}
+@media(max-width:370px){.config,.result,.limit{padding:16px 12px}.scenarios button{font-size:12px}.scenarios svg{display:none}.filters button{padding-inline:1px;font-size:12px}.input{padding:0 6px}.label,.footnote{font-size:12px}.field:last-child .input span{font-size:10px}.fields{gap:12px 9px}.field input{font-size:16px}.heading h2{gap:6px}.lead h1{font-size:22px}.ring{width:74px}.reverse output{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+@media(max-width:355px){.field:last-child .input{padding:0 4px;gap:2px}.peek b{font-size:17px}}
+@media(max-width:490px){.lead p{text-wrap:balance}}
+@media(min-width:491px) and (max-width:820px){.lead p{max-width:48vw;text-wrap:balance}}
+noscript{display:block;padding:16px;color:var(--fg);background:var(--surface)}
+.shortcuts{display:flex;align-items:center;margin-top:12px;gap:16px;font-size:14px;font-weight:540}
+.shortcuts a{display:inline-flex;align-items:center;min-height:34px}
+.shortcuts a+a:before{content:'';margin-right:16px;height:13px;width:1px;background:var(--line)}
+.shortcuts a:hover,.storage-note a:hover,.feedback a:hover{text-decoration:underline}
+.feedback,.feedback>div{display:flex;align-items:center;gap:12px}
+.feedback{margin-top:20px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--fg)}
+.feedback>div{gap:8px}
+.feedback [role=status]:empty{display:none}
+.feedback button{min-height:38px;padding:6px 15px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.feedback button:hover{background:var(--soft);border-color:var(--focus)}
+.reading .feedback{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);justify-content:flex-start}
+.feedback+.answers{margin-top:29px}
+@media(max-width:820px){
+ .shortcuts{gap:9px;margin-top:7px;font-size:13px}.shortcuts a+a:before{margin-right:9px}
+}
+@media(max-width:680px){
+ [data-page=home] .lead{min-height:162px;height:auto;padding-block:19px 12px}
+ [data-page=home] .circuit{top:9px;max-height:111px}
+ [data-page=home] .lead h1{font-size:clamp(21px,6.2vw,31px)}
+ .shortcuts{margin-top:10px;font-size:13px}.shortcuts a{min-height:39px}
+ .feedback{gap:8px;font-size:13px}.feedback button{padding:6px 13px}
+ .reading .summary{font-size:16px}
+}
+@media(max-width:370px){
+ [data-page=home] .circuit{right:-9.5%}.shortcuts{font-size:12px;gap:6px}.shortcuts a+a:before{margin-right:6px}
+ .feedback{flex-direction:column}
+}
+
+.shelf{margin:36px auto 26px}.shelf .heading{margin-bottom:16px}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool-card{padding:19px 17px;display:flex;align-items:center;gap:13px;color:var(--ink);border-radius:15px}
+.tool-card>svg{margin-left:auto;color:var(--muted)}.tool-card strong{font-size:16px;font-weight:650}.tool-card p{font-size:13px;margin:5px 0 0;line-height:1.6}
+.tool-card:hover{color:var(--accent);border-color:var(--focus)}
+.tool-card[data-topic=api] .symbol{background:#dff8f4;color:#087865}.tool-card[data-topic=shop] .symbol{background:#ffe9f4;color:#a73475}.tool-card[data-topic=net] .symbol{background:#ffefdc;color:#925314}
+
+#noneFound{padding:48px 0;text-align:center}#clearTools{color:var(--accent)}
+@media(max-width:1060px){.tool-grid{grid-template-columns:1fr 1fr}.links{gap:24px}}
+@media(max-width:820px){.links{gap:14px}.tool-card{padding:15px;gap:9px}.tool-card .symbol{width:35px;height:35px}.standalone .fields{gap:15px}.tool-head{padding:20px 0}.tool-head p{font-size:14px}.explainer{padding:20px}.tools{gap:10px}}
+@media(max-width:680px){.tool-grid{grid-template-columns:1fr;gap:12px}.links{gap:0}.links a{padding:0 5px}.shelf{margin-top:26px}.tool-head h1{line-height:1.4}.standalone .fields{margin-top:17px;gap:15px 11px}.standalone .input span{font-size:11px}.explainer{font-size:14px;padding:18px}.results>div:first-child dd{font-size:30px}}
+@media(max-width:370px){.links a{font-size:13px;padding-inline:2px}.standalone label{font-size:12px}.standalone .input span{font-size:10px}.standalone input{letter-spacing:-.4px}}
+
+
+.scenarios button{flex-direction:column;gap:3px;height:auto;min-height:65px;padding:7px 2px}
+.scenarios span,.rate-line,.rate-line a,.example strong,.edit-example,.next-steps a{display:flex;align-items:center;gap:6px}
+.scenarios small{font-size:12px;font-weight:450;white-space:nowrap}
+.rate-line{flex-wrap:wrap;justify-content:space-between;margin-bottom:16px;font-size:13px;color:var(--fg)}
+.rate-line a,.edit-example{gap:2px;font-weight:550}
+#balance{color:var(--fg);font-size:14px}
+#tasks .heading{margin-bottom:5px}
+.example-note{margin-bottom:16px;font-size:14px}
+.example{display:flex;flex-direction:column;border-radius:16px;min-width:0}
+.example:hover{border-color:var(--focus)}
+.example-main{display:flex;flex:1;flex-direction:column;align-items:flex-start;color:var(--fg);padding:20px 21px 14px;font-size:14px}
+.example strong{color:var(--ink);font-size:17px;gap:10px;margin-bottom:14px}
+.example .symbol{width:34px;height:34px;border-radius:10px}
+.example[data-topic=api] .symbol{color:#087865;background:#dff8f4}
+.example[data-topic=shop] .symbol{color:#a73475;background:#ffe9f4}
+.example b{font-size:29px;letter-spacing:-.025em;color:var(--ink);margin:1px 0}
+.example p{font-size:13px;line-height:1.7;margin-bottom:12px}
+.edit-example{margin-top:auto;color:var(--accent)}
+.example-main:hover .edit-example,.more-tasks a:hover,.next-steps a:hover{text-decoration:underline;text-underline-offset:4px}
+.more-tasks,.next-steps>div,.next-steps>div>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+.more-tasks{border-top:1px solid var(--line);margin:0 20px;padding:7px 0}
+.more-tasks a,.next-steps a{font-size:14px;line-height:1.5;min-height:36px;display:inline-flex;align-items:center;gap:3px}
+.next-steps{margin-top:16px;padding:8px 22px;border-radius:16px}
+.next-steps>div{padding:7px 0;gap:0 24px;font-size:15px}
+.next-steps>div+div{border-top:1px solid var(--line)}
+.next-steps>div>div{flex:1;gap:0 22px}
+@media(min-width:821px){#tasks .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:940px){.example-main{padding:16px}.more-tasks{margin:0 16px;gap:0 12px}.more-tasks a{font-size:13px}}
+@media(max-width:820px){#tasks .tool-grid{grid-template-columns:1fr}.example strong{margin-bottom:10px}.example b{font-size:25px}.example p{margin-bottom:8px}.next-steps>div{align-items:baseline}.scenarios button{min-height:60px}}
+@media(max-width:680px){
+ .next-steps{padding:4px 16px}.next-steps>div{display:block;padding:12px 0}.next-steps>div>div{gap:0 14px}
+ .more-tasks a,.next-steps a{min-height:40px}.example-note,.next-steps a{font-size:13px}
+ .scenarios small{font-size:11px}.scenarios span{gap:3px}.scenarios{gap:5px}
+ .example-main{padding-bottom:10px}.shortcuts{flex-wrap:wrap;row-gap:0}
+}
+@media(max-width:390px){.scenarios button{padding-inline:1px}.scenarios small{font-size:10px}.scenarios svg{display:none}.scenarios span{font-size:12px}.shortcuts{font-size:12px;gap:0 6px}.shortcuts a+a:before{margin-right:6px}}
+
+
+.gpu-choices{margin-top:auto}.gpu-choices>div{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:12px;font-size:14px}
+.gpu-choices>div a,.other-options{padding-block:5px}
+.other-options{display:block;text-align:center;margin-bottom:6px}
+.price-jump{margin:0 0 18px}
+aside .gpu-choices .cta{margin-top:18px}
+.market{margin:32px 0 38px}
+.market-heading,.stamp,.categories a,.price-controls,.price-controls label,.price-controls span,.guide-links,.book th div,.price-actions div{display:flex;align-items:center}
+.market-heading{justify-content:space-between;margin:0 0 23px;gap:10px}
+.market h1{font-size:clamp(28px,3.1vw,38px);letter-spacing:-.035em}
+.market-heading p{margin-top:7px;color:var(--fg);font-size:15px}
+.stamp{gap:6px;font-size:13px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;margin-bottom:18px}
+.categories a{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:87px;padding:15px 18px;gap:13px;color:var(--ink)}
+.categories a:hover{border-color:var(--focus)}
+.categories strong,.categories small,.book th strong,.book .terms a{display:block}
+.categories strong{font-size:17px}
+.categories small{color:var(--muted);font-size:13px;margin-top:2px}
+.categories .symbol{color:var(--accent)}
+[data-choice=api] .symbol{background:#dcf7f0;color:#0b7866}
+[data-choice=shop] .symbol{background:#ffe9f2;color:#a03369}
+[data-choice=net] .symbol{background:#ffedd6;color:#925215}
+.categories a[aria-current]{background:#5538cf;color:#fff;border-color:#5538cf;box-shadow:0 4px 14px #4c35bc23}
+.categories a[aria-current] .symbol{background:#ffffff26;color:white}
+.categories a[aria-current] small{color:#f3efff}
+.book{margin:0 0 18px;overflow:hidden;scroll-margin-top:118px}
+.price-controls{padding:19px 23px 11px;gap:18px;flex-wrap:wrap}
+.price-controls h2{margin-right:auto;font-size:20px}
+.price-controls label{gap:9px;color:var(--fg);font-weight:500;font-size:14px}
+.price-controls select,.price-controls label span,.saved-only{background:var(--surface);height:39px;border:1px solid var(--line);border-radius:9px;padding:0 11px;font:inherit;font-size:14px;color:var(--ink)}
+.price-controls label span{color:var(--muted);font-size:13px;gap:7px}
+.price-controls input{width:62px;margin:0;padding:0;border:0;background:transparent;outline:none;color:var(--ink);font-size:16px}
+.price-controls label span:focus-within{border-color:var(--focus);box-shadow:0 0 0 2px var(--soft)}
+.price-controls label span:has(:invalid){border-color:var(--red)}
+.saved-only span{font-weight:650;color:var(--accent)}
+.saved-only[aria-pressed=true],.saved-only:hover{background:var(--soft);color:var(--accent);border-color:var(--focus)}
+.guide-links{padding:0 23px 13px;gap:0 21px;flex-wrap:wrap}
+.guide-links a,.price-actions a,.price-actions button{font-size:14px;font-weight:550;line-height:1.5;padding-block:6px}
+.guide-links a:last-child{margin-left:auto}
+.book table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;table-layout:fixed}
+.screen-only{position:absolute;height:1px;width:1px;clip-path:inset(100%);overflow:hidden}
+.book th,.book td{border-block:1px solid var(--line);padding:13px 10px;overflow-wrap:anywhere}
+.book thead th{background:var(--light);font-size:13px;font-weight:550;color:var(--fg);padding-block:10px}
+.book thead th:first-child{width:23%;padding-left:24px}
+.book thead th:nth-child(2){width:28%}
+.book thead th:nth-child(3){width:16%}
+.book thead th:nth-child(4){width:15%}
+.book thead th:last-child{text-align:right;padding-right:25px}
+.book tbody tr:hover,.book tr.team-match{background:var(--tint)}
+.book th div{gap:7px}
+.book tbody th,.book .terms{font-weight:400;color:var(--fg);font-size:13px}
+.book th strong{font-size:15px;color:var(--ink);font-weight:650}
+.pin{font-size:23px;line-height:1;min-width:36px;height:40px;color:var(--muted);padding:0}
+.pin[aria-pressed=true]{color:var(--accent)}
+.book .terms a{font-size:12px;line-height:1.6;margin-top:2px;width:fit-content}
+.terms a:hover,.price-actions a:hover,.guide-links a:hover{text-decoration:underline}
+.unit-price{font-weight:560}
+.subtotal b{font-size:18px;font-weight:680;color:var(--accent)}
+.price-actions div{justify-content:flex-end;gap:14px;padding-right:14px;white-space:nowrap}
+.use-price{background:var(--soft);color:var(--accent);border-radius:8px;padding-inline:13px}
+.use-price:hover:not(:disabled){background:#5538cf;color:white}
+.empty-book{text-align:center;padding:28px 12px}
+.empty-book button{color:var(--accent);text-decoration:underline}
+.book-note{padding:14px 23px;font-size:13px;line-height:1.7}
+.book-note span{color:var(--ink);margin-right:6px}
+.detail-head{margin:0 0 6px}
+#selection-note{font-size:14px;margin:0 0 15px}
+#price-back{margin-top:auto}
+@media(max-width:1000px){
+ .categories{gap:8px}.categories a{gap:9px;padding:12px}.categories .symbol{width:34px;height:36px}
+ .price-actions div{gap:7px;padding-right:3px}.use-price{padding-inline:8px}
+ .price-controls{gap:12px}.book thead th:first-child{width:22%}.book thead th:nth-child(2){width:24%}
+}
+@media(max-width:820px){
+ .market{margin:23px 0 28px}.categories{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:13px}
+ .categories a{min-height:70px}.categories strong{font-size:15px}.categories small{font-size:12px}
+ .price-controls{padding:14px 16px 8px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .price-controls h2{font-size:18px}.saved-only{grid-column:2;grid-row:1;justify-self:end;height:36px;font-size:13px}
+ .price-controls label{display:grid;gap:4px;font-size:13px}.price-controls label:only-of-type{grid-column:span 2;display:flex;gap:10px}
+ .price-controls label span,.price-controls select{width:100%;min-width:0;height:41px;padding:0 8px;justify-content:space-between}
+ .price-controls input{flex:1;min-width:0;width:40px}.price-controls label:only-of-type span{width:135px}
+ .guide-links{padding:0 16px 9px;gap:0 12px}.guide-links a{font-size:13px}.guide-links a:last-child{margin-left:0}
+ .book{scroll-margin-top:185px}.book table,.book tbody{display:block}.book thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .book tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:13px 16px;border-top:1px solid var(--line);align-items:center}
+ .book tbody td,.book tbody th{display:block;border:0;padding:0}
+ .book th div{margin-left:-8px;gap:2px}
+ .subtotal{text-align:right;grid-area:1/2}.subtotal b{font-size:17px}
+ .unit-price:before,.subtotal:before{content:attr(data-label);font-size:12px;font-weight:430;display:block;color:var(--muted)}
+ .unit-price{grid-area:3/1;font-size:14px}.book .terms{grid-area:2/1/3/3;font-size:13px}
+ .book .terms a{display:inline-block;margin-left:8px;padding-block:4px}
+ .price-actions{grid-area:3/2}.price-actions div{gap:11px;padding:0}.price-actions a,.price-actions button{font-size:13px}
+ .book-note{border-top:1px solid var(--line);font-size:12px;padding:12px 16px}
+}
+@media(max-width:540px){
+ .market-heading{display:block;margin-bottom:13px;position:relative}.market-heading p{font-size:13px}
+ .stamp{font-size:11px;position:absolute;right:0;top:10px;gap:3px}.stamp svg{display:none}
+ .categories a{padding:9px;gap:7px;border-radius:12px;min-height:65px}
+ .categories .symbol{width:29px;height:32px;border-radius:8px}.symbol svg{width:19px}
+ .categories small{font-size:11px}.market h1{font-size:25px}.book .terms{line-height:1.6}
+ .price-controls select{font-size:14px}.book th strong{font-size:14px}
+}
+@media(max-width:370px){
+ .categories a{padding:8px 6px;gap:5px}.categories .symbol{width:24px;height:28px}
+ .categories small{font-size:10px}.price-controls,.book tbody tr,.guide-links{padding-inline:11px}
+ .book tbody tr{column-gap:5px}.guide-links{gap:0 8px}.price-actions div{gap:6px}
+ .market h1{font-size:22px}.stamp{top:7px}
+}
+
+.match-hint{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;background:var(--soft);color:var(--fg);padding:12px 22px;font-size:14px}
+.match-hint a{font-weight:600}
+@media(max-width:820px){.match-hint{padding:10px 16px;font-size:13px}}
+</style></head>
+ <body data-page="home"><a href="#main" class="skip">跳至主要内容</a><header><nav class="wrap" aria-label="主导航"><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#9c87ff" d="M14 10h18a7 7 0 0 1 7 7v11a6 6 0 0 1-5 6v5l-8-5H14a7 7 0 0 1-7-7V17a7 7 0 0 1 7-7Z"/><path fill="#6247e8" d="M9 2h15a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-9L5 34v-7a8 8 0 0 1-4-7V10a8 8 0 0 1 8-8Z"/><path d="M12.5 11c0-5 8-5.2 8-.3 0 3.3-4.1 3-4.1 6" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16.4" cy="21.2" r="1.7" fill="white"/></svg><b>AI Q&amp;A</b></a>
+ <div class="links"><a href="./" aria-current="page">成本试算</a><a href="./services/" >服务对比</a><a href="./#answers" >租卡问答</a><a href="./tools/" >工具箱</a></div>
+ <div class="tools"><button id="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>使用指南</button><button class="iconbtn" id="theme" aria-label="切换深色模式"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11 11.1Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></nav></header>
+ <main class="wrap" id="main"><noscript>请启用 JavaScript 使用实时试算、筛选与对比。静态页面显示示例数据。</noscript><section class="shelf" id="tasks" aria-labelledby="task-title">
+ <div class="heading"><h1 id="task-title">AI 成本计算器</h1><a href="./tools/">全部 13 个工具<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+ <p class="example-note">以下是独立算例，价格仅供试算。打开任一算例即可修改参数。</p>
+ <div class="tool-grid"><article class="panel example" data-topic="gpu">
+   <a class="example-main" href="./tools/images/"><strong><span class="symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></span>生成图片</strong>
+   <span>生成 100 张图</span><b>¥1.07</b><p>每张 12 秒，加载 5 分钟，整机 ¥2.56/小时。</p><span class="edit-example">换成我的参数<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
+   <div class="more-tasks"><a href="./tools/video/">视频生成</a><a href="./tools/speech/">语音转写</a><a href="./tools/training/">LoRA 训练</a></div>
+  </article><article class="panel example" data-topic="api">
+   <a class="example-main" href="./tools/tokens/"><strong><span class="symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span>模型 API</strong>
+   <span>每天调用 300 次，连续 30 天</span><b>¥50.40</b><p>每次输入 1200、输出 400 Token，单价分别为 ¥2、¥8/百万 Token。</p><span class="edit-example">换成我的参数<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
+   <div class="more-tasks"><a href="./tools/inference/">自建推理</a><a href="./tools/traffic/">流量预算</a><a href="./tools/vram/">显存估算</a></div>
+  </article><article class="panel example" data-topic="shop">
+   <a class="example-main" href="./tools/coding/"><strong><span class="symbol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span>编程订阅</strong>
+   <span>每人每月要省多久才回本？</span><b>75 分钟</b><p>每席每月 ¥99，工时按 ¥80/小时折算，不计额外用量费。</p><span class="edit-example">换成我的参数<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
+   <div class="more-tasks"><a href="./tools/subscription/">按次买还是包月更省？</a></div>
+  </article></div>
+ <div class="panel next-steps">
+ <div><strong>租卡前后</strong><div><a href="./tools/daily/">包天划算吗？</a><a href="./tools/speedup/">换快卡能省多少？</a><a href="./tools/storage/">关机留盘要多少钱？</a></div></div>
+ <div><strong>查看报价</strong><div><a href="#prices-gpu">GPU 租用</a><a href="#prices-shop">AI 订阅</a></div></div>
+ </div></section><section class="market" aria-labelledby="market-title">
+ <div class="market-heading"><div><h2 id="market-title">按用量比价</h2><p>按用量估算总价，点 ☆ 收藏备选方案。</p></div><div class="stamp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3.5 2"/></svg>报价快照 · 2026-12-27</div></div>
+ <div class="categories" aria-label="服务分类"><a href="#prices-gpu" data-choice="gpu" aria-current="true"><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></span><span><strong>GPU 租用</strong><small>显存 · 每小时租金</small></span></a><a href="#prices-shop" data-choice="shop" ><span class="symbol"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><span><strong>AI 订阅</strong><small>编程助手 · 每席月费</small></span></a></div>
+ <section class="book panel" id="prices-gpu" data-book="gpu" aria-label="单卡租金">
+ <div class="price-controls"><h2>单卡租金</h2><label>运行时长<span><input type="number" value="3" min="0" step="any" required max="1000000" inputmode="decimal">小时</span></label>
+ <button class="saved-only" aria-pressed="false">只看收藏 <span>0</span></button></div>
+ <div class="guide-links"><a href="./tools/vram/">估算显存 →</a><a href="./tools/daily/">对比包天 →</a><a href="./tools/speedup/">算每次任务成本 →</a><a href="./services/#gpu">查看服务详情 →</a></div>
+ 
+ <table><caption class="screen-only">单卡租金对比</caption><thead><tr><th scope="col">平台与卡型</th><th scope="col">配置与计费条件</th><th scope="col">每小时</th><th scope="col">算力小计</th><th scope="col">操作</th></tr></thead>
+ <tbody><tr data-key="smooth" data-rate="3.6" data-qty="32" data-currency="¥">
+ <th scope="row"><div><button class="pin" aria-label="收藏 润云智算 高性能推理卡 " aria-pressed="false" title="收藏到本机">☆</button><span><strong>润云智算</strong>高性能推理卡</span></div></th>
+ <td class="terms">32 GB · 官网低至 ¥2.70，型号需确认<a href="https://www.smoothcloud.com.cn/" target="_blank" rel="noreferrer">官方报价 ↗</a></td>
+ <td class="unit-price" data-label="每小时">¥3.60</td>
+ <td class="subtotal" data-label="算力小计"><b>¥10.80</b></td>
+ <td class="price-actions"><div><button class="use-price">试算</button><a href="https://www.smoothcloud.com.cn/login?promotionalCode=ILOVESMOOTHCLOUD_15354" target="_blank" rel="sponsored nofollow noreferrer">查库存 ↗</a></div></td></tr></tbody></table>
+ <p class="empty-book" hidden>当前条件下没有收藏。<button>查看全部方案</button></p>
+ <p class="book-note"><span role="status"></span>按单卡参考价计算，未计镜像、存储和优惠。实际价格和库存以结算页为准。</p></section><section class="book panel" id="prices-shop" data-book="shop" aria-label="编程助手月费">
+ <div class="price-controls"><h2>编程助手月费</h2><label>使用人数<span><input type="number" value="1" min="1" step="1" required max="1000000" inputmode="numeric">人</span></label>
+ <button class="saved-only" aria-pressed="false">只看收藏 <span>0</span></button></div>
+ <div class="guide-links"><a href="./tools/coding/">算工时回本点 →</a><a href="./tools/subscription/">对比按次与包月 →</a><a href="./services/#shop">查看服务详情 →</a></div>
+ <div class="match-hint" hidden><span></span><a target="_blank" rel="sponsored nofollow noreferrer"></a></div>
+ <table><caption class="screen-only">编程助手月费对比</caption><thead><tr><th scope="col">产品与版本</th><th scope="col">额度与起购条件</th><th scope="col">每席每月</th><th scope="col">每月合计</th><th scope="col">操作</th></tr></thead>
+ <tbody><tr data-key="cnpro" data-rate="59" data-qty="1" data-currency="¥">
+ <th scope="row"><div><button class="pin" aria-label="收藏 Qoder CN 个人 Pro " aria-pressed="false" title="收藏到本机">☆</button><span><strong>Qoder CN</strong>个人 Pro</span></div></th>
+ <td class="terms">个人使用 · 全家桶月付<a href="https://help.aliyun.com/zh/lingma/billing-description" target="_blank" rel="noreferrer">官方报价 ↗</a></td>
+ <td class="unit-price" data-label="每席每月">¥59.00</td>
+ <td class="subtotal" data-label="每月合计"><b>¥59.00</b></td>
+ <td class="price-actions"><div><a href="https://www.aliyun.com/product/lingma?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer">看方案 ↗</a></div></td></tr><tr data-key="cnteam" data-rate="99" data-qty="1" data-currency="¥">
+ <th scope="row"><div><button class="pin" aria-label="收藏 Qoder CN 团队版 " aria-pressed="false" title="收藏到本机">☆</button><span><strong>Qoder CN</strong>团队版</span></div></th>
+ <td class="terms">1 席起 · 每席每月 3,000 Credits<a href="https://help.aliyun.com/zh/lingma/billing-description" target="_blank" rel="noreferrer">官方报价 ↗</a></td>
+ <td class="unit-price" data-label="每席每月">¥99.00</td>
+ <td class="subtotal" data-label="每月合计"><b>¥99.00</b></td>
+ <td class="price-actions"><div><a href="https://www.aliyun.com/product/lingma?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer">看方案 ↗</a></div></td></tr><tr data-key="cnvpc" data-rate="199" data-qty="50" data-currency="¥">
+ <th scope="row"><div><button class="pin" aria-label="收藏 Qoder CN 企业专属版 " aria-pressed="false" title="收藏到本机">☆</button><span><strong>Qoder CN</strong>企业专属版</span></div></th>
+ <td class="terms">50 席起 · 适合需要专属环境的团队<a href="https://help.aliyun.com/zh/lingma/billing-description" target="_blank" rel="noreferrer">官方报价 ↗</a></td>
+ <td class="unit-price" data-label="每席每月">¥199.00</td>
+ <td class="subtotal" data-label="每月合计"><b>¥9,950.00</b></td>
+ <td class="price-actions"><div><a href="https://www.aliyun.com/product/lingma?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer">看方案 ↗</a></div></td></tr><tr data-key="intl" data-rate="" data-qty="1" data-currency="¥">
+ <th scope="row"><div><button class="pin" aria-label="收藏 Qoder 国际版 Teams " aria-pressed="false" title="收藏到本机">☆</button><span><strong>Qoder</strong>国际版 Teams</span></div></th>
+ <td class="terms">核对所在地区、年付总额与续费价<a href="https://www.aliyun.com/product/qoder" target="_blank" rel="noreferrer">官方报价 ↗</a></td>
+ <td class="unit-price" data-label="每席每月">见官网</td>
+ <td class="subtotal" data-label="每月合计"><b>需核价</b></td>
+ <td class="price-actions"><div><a href="https://www.aliyun.com/product/qoder?userCode=lvvdw4kl" target="_blank" rel="sponsored nofollow noreferrer">看方案 ↗</a></div></td></tr></tbody></table>
+ <p class="empty-book" hidden>当前条件下没有收藏。<button>查看全部方案</button></p>
+ <p class="book-note"><span role="status"></span>按最低起购席位估算，个人版仅按单人展示。国内版参考全家桶定价，未计额外用量、税费和年付折扣。</p></section></section>
+ <section id="gpu-detail" aria-labelledby="detail-heading"><div class="heading detail-head"><h2 id="detail-heading" tabindex="-1">GPU 租用计算器</h2><a href="#budget-time">按预算反推时长 ↓</a></div>
+ <p id="selection-note" role="status">以下为独立示例。点击上表的「试算」可代入平台报价。</p>
+ <div class="grid"><section class="panel config">
+ <div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5m0-2v4m4-2h9M3 12h10m4-2v4m0-2h4M3 18h5m0-2v4m4-2h9"/></svg>选择示例或填入报价</h2><button id="restore" class="quiet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>重置</button></div>
+ <div class="scenarios" role="group" aria-label="示例场景"><button aria-pressed="false" data-preset="2.56,1,0,0,0,0.00042"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg>短时试跑</span><small>1 小时 · ¥2.56</small></button><button aria-pressed="true" data-preset="2.56,3,0.2,80,21,0.00042"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11 11.1Z"/></svg>留盘过夜</span><small>3 小时 · ¥9.09</small></button><button aria-pressed="false" data-preset="2.56,24,0.2,80,0,0.00042"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>整天运行</span><small>24 小时 · ¥67.05</small></button></div>
+ <a class="peek" href="#result"><span><span id="peekLabel">示例总费用</span> <b>¥9.09</b></span><span>查看明细 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
+ <div class="fields"><div class="field"><div class="label"><label for="f0">整机单价</label><button class="hint" aria-label="整机单价说明" popovertarget="help-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.3 2.5Q12 12.5 12 14m0 2.5v.1"/></svg></button><div class="tooltip" popover id="help-0">整台实例折后每小时的算力报价，多卡机器请合并计算。</div></div><div class="input"><input id="f0" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="2.56" required aria-describedby="unit0"><span id="unit0">元/小时</span></div></div><div class="field"><div class="label"><label for="f1">运行时长</label><button class="hint" aria-label="运行时长说明" popovertarget="help-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.3 2.5Q12 12.5 12 14m0 2.5v.1"/></svg></button><div class="tooltip" popover id="help-1">从开机到关机的计费时间，包含加载模型和等待的时间。30 分钟填 0.5。</div></div><div class="input"><input id="f1" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="3" required aria-describedby="unit1"><span id="unit1">小时</span></div></div><div class="field"><div class="label"><label for="f2">镜像加价</label><button class="hint" aria-label="镜像加价说明" popovertarget="help-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.3 2.5Q12 12.5 12 14m0 2.5v.1"/></svg></button><div class="tooltip" popover id="help-2">部分镜像会按小时加收费用。使用免费镜像填 0。</div></div><div class="input"><input id="f2" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="0.2" required aria-describedby="unit2"><span id="unit2">元/小时</span></div></div><div class="field"><div class="label"><label for="f3">收费存储空间</label><button class="hint" aria-label="收费存储空间说明" popovertarget="help-3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.3 2.5Q12 12.5 12 14m0 2.5v.1"/></svg></button><div class="tooltip" popover id="help-3">只填超出免费额度的容量。例如总空间 100 GB、免费 20 GB，这里填 80。</div></div><div class="input"><input id="f3" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="80" required aria-describedby="unit3"><span id="unit3">GB</span></div></div><div class="field"><div class="label"><label for="f4">关机后保留时长</label><button class="hint" aria-label="关机后保留时长说明" popovertarget="help-4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.3 2.5Q12 12.5 12 14m0 2.5v.1"/></svg></button><div class="tooltip" popover id="help-4">关机后还要保留磁盘多久？开机 3 小时、全天保留磁盘，这里填 21。</div></div><div class="input"><input id="f4" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="21" required aria-describedby="unit4"><span id="unit4">小时</span></div></div><div class="field"><div class="label"><label for="f5">存储单价</label><button class="hint" aria-label="存储单价说明" popovertarget="help-5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.3 2.5Q12 12.5 12 14m0 2.5v.1"/></svg></button><div class="tooltip" popover id="help-5">每 GB 每小时的存储费用。若平台按天报价，请先除以 24。</div></div><div class="input"><input id="f5" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="0.00042" required aria-describedby="unit5"><span id="unit5">元/GB/时</span></div></div></div>
+ <div class="footnote" id="fieldNote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 16v-4m0-4v.1"/></svg><span>不收费的项目填 0。运行半小时填 0.5，存储只填超出免费额度的容量。</span></div></section>
+ <section class="panel result" id="result">
+ <div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a9.1 9.1 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/></svg>费用预估</h2><button class="quiet" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 2"/></svg><span>复制结果</span></button></div>
+ <div class="bill"><div class="amount"><p><span id="amountLabel">示例总费用</span></p><output id="sum" aria-live="polite">¥9.09</output></div>
+ <div class="ring" aria-hidden="true"><div><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></div></div></div>
+ <div class="breakdown"><div class="part"><i class="c0"></i><span>算力费用</span><small>84.5%</small><strong>¥7.68</strong></div><div class="part"><i class="c1"></i><span>镜像费用</span><small>6.6%</small><strong>¥0.60</strong></div><div class="part"><i class="c2"></i><span>存储费用</span><small>8.9%</small><strong>¥0.81</strong></div></div>
+ <div class="storage-note"><p id="note">已含关机后的存储费 ¥0.71</p><a href="./qa/shutdown/">为什么？</a></div><div class="rate-line"><span id="hourRate">多运行 1 小时约 ¥2.79</span><a href="./tools/daily/">对比包天<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><a class="cta" id="price-back" href="#prices-gpu">返回 GPU 报价 ↑</a></section></div>
+ <section class="panel limit" id="budget-time"><div><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15v-4m1-5h-5a2.5 2.5 0 0 0 0 5h5Z"/></svg>预算能跑多久？</h2><p id="balance">按本次试算，预算还剩 ¥0.91。</p></div>
+ <div class="reverse"><div><label for="budget">我的预算</label><div class="input"><input type="number" min="0" max="1000000" id="budget" value="10" step="any" inputmode="decimal" required aria-label="我的预算（元）"><span>元</span></div></div>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><div><span>最多可运行</span><output id="duration" aria-live="polite">3 小时 19 分</output></div></div></section>
+ </section>
+ 
+ <section id="answers" class="answers"><div class="heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>租卡常见问题</h2><a href="#calculation">查看计算公式<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+ <div class="qa-list"><a href="./qa/shutdown/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><div><strong>GPU 已经关机，为什么还在扣钱？</strong><p>按小时租卡，关机后可能只停止收算力费。磁盘仍在保留，超出免费额度的部分会继续收费。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="./qa/image-fee/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3m8-3v3M8 19v3m8-3v3M2 8h3m-3 8h3m14-8h3m-3 8h3M5 5h14v14H5ZM9 9h6v6H9Z"/></svg></span><div><strong>同一张卡，换个镜像为什么更贵？</strong><p>部分镜像会额外按小时收费。同一台机器，镜像每小时加价 0.20 元，跑 3 小时就多花 0.60 元。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="./qa/hour-or-day/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3.5 2"/></svg></span><div><strong>GPU 租几小时，包天才划算？</strong><p>用包天总价除以每小时单价。每小时 2.50 元、包天 36 元时，一天内超过 14 小时 24 分钟才更省。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="./qa/first-run/"><span class="symbol"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg></span><div><strong>10 元预算够跑多少次推理？</strong><p>按每小时 2.76 元、准备 20 分钟、每 4 分钟跑 10 条估算，10 元可以跑约 490 条。</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+ </section><details id="calculation"><summary>费用是怎么算的？<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><p>算力和镜像按运行时长计费，收费存储空间在开机及关机保留期间都计费。</p>
+ <p>总费用 =（整机单价 + 镜像加价）× 运行时长 + 收费存储空间 × 存储单价 ×（运行时长 + 关机后保留时长）</p>
+ <p>按小时计费示例，未计优惠券、包期、个人镜像存储与其他增值服务。结果四舍五入至分，实际金额以平台账单为准。</p></details>
+ <dialog id="manualCopy" aria-label="复制试算结果"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2>复制试算结果</h2><p>选中以下文字，使用系统的复制功能。</p><textarea aria-label="试算明细" readonly rows="8"></textarea></dialog></main>
+ <footer><div class="wrap"><div><b>AI Q&amp;A</b><span>方案比价、费用估算与租卡问答</span></div>
+ <div><a href="./services/">服务对比</a><a href="https://www.smoothcloud.com.cn/help-doc" rel="noreferrer">计费规则来源</a><button id="privacy">隐私与合作说明</button></div></div></footer>
+ <dialog id="how" aria-labelledby="howTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="howTitle">使用指南</h2>
+ <h3>先比价，再试算</h3><p>首页按类别查看参考价。修改运行小时数，点击「试算」可填入计算器。点击星标把方案保存在当前设备，用「只看收藏」对比备选。</p><h3>按任务选择工具</h3><p>打开<a href="./tools/">工具箱</a>，可估算显存、训练、图片、视频和 API 调用成本。分享按钮只发送工具链接。</p>
+ <h3>估算一次任务的费用</h3><p>选择接近的示例，改成你的整机报价和时长。填入镜像加价和超出免费额度的存储容量。不用的项目填 0。点击字段旁的问号可以查看示例。</p>
+ <h3>按预算反推时长</h3><p>在计算器下方输入预算。先预留关机后保留磁盘的费用，再按剩余金额估算可运行的整分钟数。</p>
+ <h3>对比服务</h3><p>在<a href="./services/">服务对比</a>页勾选两项服务，点击「开始对比」。价格和库存请以服务商页面为准。</p>
+ <details><summary>计算依据<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><p>算力和镜像按运行时长计费，收费存储空间在开机及关机保留期间都计费。</p>
+ <p>总费用 =（整机单价 + 镜像加价）× 运行时长 + 收费存储空间 × 存储单价 ×（运行时长 + 关机后保留时长）</p>
+ <p>按小时计费示例，未计优惠券、包期、个人镜像存储与其他增值服务。结果四舍五入至分，实际金额以平台账单为准。</p></details></dialog>
+ <dialog id="policy" aria-labelledby="policyTitle"><button class="iconbtn close" aria-label="关闭" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2 id="policyTitle">隐私与合作说明</h2><p>试算数值只在浏览器计算。页面不向本站后台提交试算数据或点击记录。打开外部链接后，将访问对应服务商。主题偏好和收藏的方案编号仅保存在当前浏览器，取消收藏即可移除。</p><p>部分服务商链接属于付费商业合作。比价表展示的是注明日期的参考价。本站不处理支付、退款或账号登录。第三方服务的价格、隐私与退款规则由服务商提供。</p></dialog>
+ <div class="toast" role="status" hidden></div><script>function tick(){}
+const $=id=>document.getElementById(id);
+const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const one=s=>document.querySelector(s);
+const page=document.body.dataset.page;
+let timer;
+function show(text){
+ const t=one('.toast'); t.hidden=false;t.textContent=text;
+ clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2300);
+}
+function nav(){
+ if(page!=='home')return;
+ const section=location.hash==='#answers'?2:0;
+ all('.links a').forEach((a,i)=>i===section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+nav();window.addEventListener('hashchange',nav);
+function themeLabel(){
+ $('theme').setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'切换浅色模式':'切换深色模式');
+}
+themeLabel();
+$('theme').onclick=()=>{
+ const root=document.documentElement;
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+ try{localStorage.setItem('aiqa-theme',root.dataset.theme)}catch{}
+ themeLabel();
+};
+$('guide').onclick=()=>$('how').showModal();
+$('privacy').onclick=()=>$('policy').showModal();
+all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+all('dialog').forEach(d=>d.addEventListener('click',e=>{
+ const r=d.getBoundingClientRect();
+ if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
+}));
+// Shared by the initial HTML and interactive quote table.
+function quoteCost({group,id,rate,qty,currency},value,output){
+ if(rate===null)return '需核价';
+ const money=n=>n>0&&n<.005?'不足 '+currency+'0.01':currency+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(group==='gpu')return money(rate*value);
+ if(group==='api')return money((rate*value+qty*output)/100);
+ if(group==='net'){
+  const gap=qty-value;
+  return (gap<0?'缺 ':'余 ')+Math.abs(gap).toLocaleString('zh-CN',{maximumFractionDigits:3})+' GB';
+ }
+ if(id==='cnpro'&&value>1)return '仅限个人';
+ return money(rate*Math.max(value,qty));
+}
+{
+ const categories=all('[data-choice]'),books=all('[data-book]'),savedKey='aiqa-saved-plans-v1';
+ const keys=new Set(all('.book tr[data-key]').map(r=>r.dataset.key));
+ let saved=new Set();
+ try{
+  const ids=JSON.parse(localStorage.getItem(savedKey));
+  if(Array.isArray(ids))saved=new Set(ids.filter(k=>keys.has(k)));
+ }catch{}
+ function activate(group){
+  if(!books.some(b=>b.dataset.book===group))group=books[0]?.dataset.book;
+  for(const b of books)b.hidden=b.dataset.book!==group;
+  for(const a of categories){
+   if(a.dataset.choice===group)a.setAttribute('aria-current','true');
+   else a.removeAttribute('aria-current');
+  }
+  $('gpu-detail').hidden=!!$('prices-gpu')&&group!=='gpu';
+ }
+ function followHash(){
+  const hash=location.hash;
+  if(hash.startsWith('#prices-')){
+   const panel=$(hash.slice(1)),wasHidden=panel?.hidden;
+   activate(hash.slice(8));
+   if(wasHidden)panel.scrollIntoView?.({block:'start'});
+  }
+  else if(['','#gpu-detail','#budget-time','#result','#calculation'].includes(hash))activate('gpu');
+ }
+ for(const a of categories)a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();activate(a.dataset.choice);
+  if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+ };
+ activate('gpu');followHash();
+ window.addEventListener('hashchange',followHash);
+ for(const book of books){
+  const group=book.dataset.book,rows=all('tbody tr',book),inputs=all('input',book);
+  const only=book.querySelector('.saved-only'),empty=book.querySelector('.empty-book'),msg=book.querySelector('[role=status]');
+  let favorites=false;
+  const tab=categories.find(a=>a.dataset.choice===group);
+  const caption=tab.querySelector('small'),original=caption.textContent;
+  const hint=book.querySelector('.match-hint');
+  const partnerLink=hint?.querySelector('a');
+  function refresh(){
+   const valid=inputs.every(x=>x.validity.valid);
+   const [amount,out]=inputs.map(x=>x.valueAsNumber);
+   const count=rows.filter(r=>saved.has(r.dataset.key)).length;
+   only.querySelector('span').textContent=count;
+   caption.textContent=count?'已收藏 '+count+' 个方案':original;
+   if(hint){
+    // Only surface enterprise onboarding when the seat minimum is met.
+    const plan=amount>=50?'cnvpc':amount>1?'cnteam':'cnpro';
+    const link=book.querySelector('[data-key="'+plan+'"] .price-actions a');
+    hint.hidden=!valid||favorites||!link.relList.contains('sponsored');
+    partnerLink.href=link.href;
+    partnerLink.textContent=amount>=50?'核对专属版条件 ↗':amount>1?'查看团队方案 ↗':'查看个人版 ↗';
+    hint.querySelector('span').textContent=amount>=50?'已满足 50 席门槛。需要专属环境再考虑企业版，普通协作可先比团队版。':amount>1?'团队按席计费。先核对成员用量，再决定是否需要共享额度。':'单人使用可先试用免费版，确认编辑器兼容后再订阅。';
+   }
+   only.setAttribute('aria-pressed',String(favorites));
+   let visible=0;
+   for(const r of rows){
+    const {key:id,rate,qty,currency}=r.dataset;
+    const fav=saved.has(id),pin=r.querySelector('.pin');
+    pin.setAttribute('aria-pressed',String(fav));pin.textContent=fav?'★':'☆';
+    pin.title=fav?'取消收藏':'收藏到本机';
+    r.hidden=favorites&&!fav;
+    if(!r.hidden)visible++;
+    const b=r.querySelector('.subtotal b');
+    b.textContent=valid?quoteCost({group,id,rate:rate===''?null:Number(rate),qty:Number(qty),currency},amount,out):'—';
+    b.classList.toggle('warn',valid&&group==='net'&&amount>Number(qty));
+    if(group==='gpu')r.querySelector('.use-price').disabled=!valid;
+    if(group==='shop'&&id==='cnvpc'){
+     const fit=valid&&amount>=Number(qty);
+     r.classList.toggle('team-match',fit);
+     r.querySelector('.price-actions a').textContent=fit?'看专属版 ↗':'看方案 ↗';
+    }
+   }
+   empty.hidden=visible!==0;
+   msg.textContent=valid?'共 '+visible+' 个方案。':group==='shop'?'人数需填写 1 至 100 万的整数。':'请填写 0 至 100 万之间的有效用量。';
+   msg.classList.toggle('warn',!valid);
+  }
+  for(const row of rows)row.querySelector('.pin').onclick=()=>{
+   const id=row.dataset.key;
+   if(saved.has(id))saved.delete(id);else saved.add(id);
+   try{localStorage.setItem(savedKey,JSON.stringify([...saved]));show(saved.has(id)?'已收藏到本机':'已取消收藏')}
+   catch{show('浏览器未允许保存，收藏仅本次打开有效')}
+   refresh();
+  };
+  only.onclick=()=>{favorites=!favorites;refresh()};
+  empty.querySelector('button').onclick=()=>{favorites=false;refresh()};
+  for(const input of inputs)input.oninput=refresh;
+  refresh();
+ }
+}
+if(page==='home'){
+ const fields=all('.fields input');
+ const presets=all('[data-preset]');
+ const currency=v=>'¥'+v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const note=one('#fieldNote span'),tip=note.textContent;
+ const openFormula=()=>{if(location.hash==='#calculation')$('calculation').open=true};
+ openFormula();window.addEventListener('hashchange',openFormula);
+ let changed=false;
+ function calculate(){
+  const a=fields.map(i=>i.valueAsNumber);
+  const [rate,hours,image,gb,idle,storage]=a;
+  const cost=[rate*hours,image*hours,gb*storage*(hours+idle)];
+  const total=cost.reduce((x,y)=>x+y,0);
+  const wrong=fields.find(f=>!f.validity.valid);
+  const good=!wrong&&Number.isFinite(total)&&total<1e9;
+  const idleFee=idle*gb*storage;
+  const label=presets.some(p=>p.getAttribute('aria-pressed')==='true')?'示例总费用':'预计总费用';
+  $('amountLabel').textContent=$('peekLabel').textContent=label;
+  const hourly=rate+image+gb*storage;
+  fields.forEach(f=>f.setAttribute('aria-invalid',String(!f.validity.valid)));
+  note.textContent=good?tip:wrong?'请把「'+wrong.labels[0].textContent+'」填为 0 至 100 万之间的数字。':'金额过大，请减少用量或单价。';
+  note.classList.toggle('warn',!good);
+  $('sum').textContent=good?currency(total):'—';
+  $('sum').classList.toggle('long',$('sum').textContent.length>8);
+  one('.peek b').textContent=$('sum').textContent;
+  $('copy').disabled=!good;
+  let offset=0;const parts=[];
+  all('.part').forEach((row,i)=>{
+   const percent=good&&total>0?cost[i]/total*100:0;
+   row.querySelector('strong').textContent=good?currency(cost[i]):'—';
+   row.querySelector('small').textContent=good?Number(percent.toFixed(1))+'%':'';
+   if(percent>0){
+    const gap=percent>=100?0:Math.min(.65,percent*.09);
+    const color=['var(--purple)','var(--teal)','var(--gold)'][i];
+    parts.push(color+' '+offset+'% '+(offset+percent-gap)+'%', 'var(--surface) '+(offset+percent-gap)+'% '+(offset+percent)+'%');
+    offset+=percent;
+   }
+  });
+  one('.ring').style.setProperty('--parts',parts.join(',')||'var(--line) 0 100%');
+  $('note').textContent=!good?note.textContent:idleFee>0?'已含关机后的存储费 '+(idleFee<.005?'不足 ¥0.01':currency(idleFee)):'当前设置下，关机后不产生存储费用。';
+  $('note').classList.toggle('warn',!good);
+  one('.storage-note a').hidden=!good||idleFee<=0;
+  const budget=$('budget').valueAsNumber;
+  const balance=$('balance'),remaining=budget-total;
+  const validBudget=$('budget').validity.valid;
+  const difference=Math.abs(remaining);
+  const amount=difference<.005?'不到 1 分钱':' '+currency(difference);
+  balance.textContent=!good?'请检查上方报价和时长。':!validBudget?'请填写有效预算。':
+   difference<1e-8?'这笔预算刚好够本次运行。':remaining>0?'按本次试算，预算还剩'+amount+'。':'按本次试算，预算还差'+amount+'。';
+  balance.classList.toggle('warn',good&&validBudget&&remaining< -1e-8);
+  $('hourRate').textContent=good?'多运行 1 小时'+(hourly>0&&hourly<.005?'不足 ¥0.01':'约 '+currency(hourly)):'请检查输入';
+  const minutes=Math.max(0,Math.floor((budget-idleFee)/hourly*60+1e-8));
+  $('duration').textContent=!good?'请检查计算参数':!validBudget?'请填写 0 至 100 万元':budget+1e-8<idleFee?'不足以支付留盘费':hourly===0?'当前时价为零':minutes>60000000?'超过 100 万小时':minutes<1?'不足 1 分钟':minutes<60?minutes+' 分钟':Math.floor(minutes/60)+' 小时'+(minutes%60?' '+minutes%60+' 分':'');
+  return good;
+ }
+ const selection=$('selection-note'),originalNote=selection.textContent;
+ const back=$('price-back'),defaultHref=back.href,defaultLabel=back.textContent;
+ function clearSelection(){
+  selection.textContent=originalNote;
+  back.href=defaultHref;back.removeAttribute('rel');back.removeAttribute('target');back.textContent=defaultLabel;
+ }
+ for(const use of all('.use-price'))use.onclick=()=>{
+  const row=use.closest('tr'),hours=one('#prices-gpu input');
+  if(!hours.reportValidity())return;
+  const name=row.querySelector('th strong').textContent+' '+row.querySelector('th span').lastChild.textContent;
+  const dest=row.querySelector('.price-actions a');
+  const values=[row.dataset.rate,hours.value,0,0,0,0];
+  fields.forEach((f,i)=>f.value=values[i]);
+  presets.forEach(b=>b.setAttribute('aria-pressed','false'));
+  selection.textContent='已代入 '+name+' 的参考单价与运行时长。镜像和存储已清零，按需补填。';
+  back.href=dest.href;back.rel=dest.rel;back.target='_blank';back.textContent='去 '+row.querySelector('th strong').textContent+' 查库存 ↗';
+  calculate();location.hash='gpu-detail';$('detail-heading').focus({preventScroll:true});
+  if(!changed){changed=true;tick('estimate')}
+ };
+ function choose(button){
+  clearSelection();
+  fields.forEach((f,i)=>f.value=button.dataset.preset.split(',')[i]);
+  presets.forEach(p=>p.setAttribute('aria-pressed',String(p===button)));
+  calculate();
+ }
+ presets.forEach(b=>b.onclick=()=>{choose(b);tick('preset')});
+ $('restore').onclick=()=>{$('budget').value=10;choose(presets[1]);show('已恢复初始参数和预算')};
+ for(const f of [...fields,$('budget')])f.oninput=()=>{
+  if(f===fields[0]){clearSelection();selection.textContent='已使用自填报价。'}
+  if(f!==$('budget'))presets.forEach(p=>p.setAttribute('aria-pressed','false'));
+  if(calculate()&&$('budget').validity.valid&&!changed){changed=true;tick('estimate')}
+ };
+ $('copy').onclick=async()=>{
+  const message=['AI Q&A · GPU 租用试算　'+$('amountLabel').textContent+' '+$('sum').textContent,...fields.map(f=>f.labels[0].textContent+' '+f.value+' '+f.nextElementSibling.textContent),
+  ...all('.part').map(r=>r.querySelector('span').textContent+' '+r.querySelector('strong').textContent),
+  $('note').textContent,$('hourRate').textContent,...($('budget').validity.valid?['预算 '+currency($('budget').valueAsNumber)+'，最多可运行 '+$('duration').textContent,$('balance').textContent]:[]),'仅供估算，以服务商账单为准。'].join('\n');
+  try{await navigator.clipboard.writeText(message);show('已复制费用明细')}
+  catch{const ta=one('#manualCopy textarea');ta.value=message;$('manualCopy').showModal();ta.select()}
+ };
+ for(const b of all('.hint')){
+  const pop=$(b.getAttribute('popovertarget'));
+  function position(){
+   const rect=b.getBoundingClientRect();
+   pop.style.left=Math.max(10,Math.min(innerWidth-pop.offsetWidth-10,rect.x-45))+'px';
+   pop.style.top=(rect.bottom+10+pop.offsetHeight>innerHeight?rect.top-pop.offsetHeight-10:rect.bottom+8)+'px';
+  }
+  if('showPopover' in pop){
+   pop.addEventListener('toggle',e=>{if(e.newState==='open')position()});
+   for(const event of ['scroll','resize'])window.addEventListener(event,()=>{if(pop.matches(':popover-open'))position()},{passive:true});
+  }else{pop.hidden=true;b.onclick=()=>show(pop.textContent)}
+ }
+ calculate();
+}</script></body></html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+Sitemap: https://steve-deng.github.io/aiqa-tools/sitemap.xml
