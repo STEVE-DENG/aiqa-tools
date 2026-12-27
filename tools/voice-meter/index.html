@@ -581,6 +581,12 @@ function attachTransfer({fields,readValues}){
  const rounded=v=>Number(v.toPrecision(12));
  const pass=(key,[a,b,c,d,e,f,g,h,i,j])=>{
   switch(key){
+   case 'ocr-usage':
+   case 'ocr-api':{
+    const fields=readValues(),r=ocrQuote(fields),result=fields[10];
+    if(key==='ocr-api')return [{0:r.count,1:h,2:i,3:0,4:j,5:j,6:result},'已把方案 B 的试扫用量和单价带到报价 A。每次处理一页，含重试，不含人工校对。'];
+    return [[h*r.count,0,0,0,i*r.count,r.count,j,j,j,j,result,0,1],'按计费页数带入模型输入、输出和重试用量，不含人工校对。每页暂按一次非缓存调用。'];
+   }
    case 'language-api':{
     const r=translationUse(readValues());
     return [{0:r.requests,1:g,2:h,3:0,4:i,5:i,6:j},'已带入总翻译份次、每份试译用量及 B 方案的输入输出单价，作为报价 A，先按无缓存估算。'];
@@ -882,6 +888,9 @@ const num=(v,n=2)=>v.toLocaleString('zh-CN',{maximumFractionDigits:n});
 function uniqueNumbers(vals){return [...new Set(vals)].sort((a,b)=>a-b)}
 function sheetOutput(id,v){
  switch(id){
+  case 'ocr':return ocrSheet(v);
+  case 'domain-cost':return renewalSheet(v);
+  case 'course-plan':return courseSheet(v);
   case 'translation':return languageSheet(v);
   case 'take-budget':return takeSheet(v);
   case 'speech-api':return speechApiSheet(v);
@@ -895,7 +904,7 @@ function sheetOutput(id,v){
 function solve(id,values){
  const [a,b,c,d,e,f,g,h,i,j]=values;
  switch(id){
-  case 'translation':case 'take-budget':case 'voice-meter':case 'speech-api':case 'team-seats':case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
+  case 'ocr':case 'domain-cost':case 'course-plan':case 'translation':case 'take-budget':case 'voice-meter':case 'speech-api':case 'team-seats':case 'run-budget':case 'conversation':case 'cache-life':return sheetOutput(id,values).rows;
   case 'cdn':case 'bandwidth':case 'hosting':return tariffRows(id,values,money,num,diff);
   case 'usage':return billRows(values,money,num,diff);
   case 'gpu-fit':return gpuFitRows(values,money,num,time);
@@ -1004,7 +1013,7 @@ if($('again')){
  }
  function recalculate(state='edit'){
   const values=readValues();
-  const issues=page==='translation'?languageIssues(values):page==='take-budget'?takeIssues(values):page==='speech-api'?speechIssues(values):
+  const issues=page==='ocr'?ocrIssues(values):page==='translation'?languageIssues(values):page==='take-budget'?takeIssues(values):page==='speech-api'?speechIssues(values):
     typeof checkCombinations==='function'?checkCombinations(values):{};
   const bad=fields.filter(n=>!n.validity.valid||issues[n.dataset.order]);
   fields.forEach(n=>tell(n.dataset.order,inputProblem(n)||issues[n.dataset.order]));
